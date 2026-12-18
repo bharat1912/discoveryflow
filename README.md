@@ -10,7 +10,25 @@ Biology-first discovery of published evidence and publicly deposited molecular d
 
 Reference Wizard v3.2.6 · Validation snapshot: 16 December 2026
 
+*About the version numbers:* **v0.5.0** is the Discoveryflow release (cite this one and quote it in bug reports). Wizard v3.2.6, exporter v0.2 and similar labels are the internal versions of individual components within that release.
+
 Start here for the biology-first rationale and operational guide. Companion documents: [Three worked investigations](docs/WORKED_INVESTIGATIONS.md) and [From RIS to scientific writing](docs/ZOTERO_SCIENTIFIC_WRITING.md).
+
+## Quick start
+
+For 64-bit Linux (Ubuntu 24.04 tested), with [Pixi](https://pixi.sh) installed. Windows users may use a suitable Linux environment through WSL2, but that configuration has not been independently validated here. Discoveryflow does not require local analytical reference databases.
+
+```bash
+mkdir -p ~/software
+cd ~/software
+git clone https://github.com/bharat1912/discoveryflow.git
+cd discoveryflow
+pixi install --all
+export NCBI_EMAIL='your-own-email@example.org'
+pixi run discovery-wizard-v326
+```
+
+The Wizard guides you through eight steps and writes a search plan for your project. Set your own project base directory as described in Section 4. You then run the searches (Section 7), review the results and export the literature to Zotero as a RIS file (Section 8). For the recommended folder setup, see the central [Biology-First Bioinformatics installation guide](https://github.com/bharat1912/biology-first-bioinformatics); full details are in Section 5.
 
 ## Contents
 
@@ -18,13 +36,13 @@ Start here for the biology-first rationale and operational guide. Companion docu
 |----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **1**          | **Introduction, operational overview, and the CCCV cycle** - Biological rationale, four operational stages, and active learning philosophy                  |
 | **2**          | **Understanding databases and their interconnections** - Literature databases, primary molecular repositories, curated reference databases, and identifiers |
-| **3**          | **Formulating biological search strategies** - Boolean logic, repository-specific syntax rules, date bounds, and record limits                              |
+| **3**          | **Developing biological search strategies** - Boolean logic, repository-specific syntax rules, date bounds, and record limits                              |
 | **4**          | **Project organisation and storage** - T1–T5 environmental filing, directory layout, and storage best practices                                             |
 | **5**          | **Installation, verification, and preliminary tests** - Pixi environments, NCBI email setup, optional word tests, and inspection tools                      |
 | **6**          | **Stage A: Prepare and verify your search plans** - The eight Wizard steps (1–8) and inspecting generated YAML/TSV plans (A1–A2)                            |
 | **7**          | **Stage B: Execute literature and molecular searches -** Running searches across PubMed and OpenAlex (B1–B3)                                                |
 | **8**          | **Stages C and D: Evaluate evidence and acquire approved datasets** - Curating results, managing references, and retrieving datasets (C1–C6 and D1–D4)      |
-| **9**          | **Worked investigations** - comparison of and guide to companion exercises                                                                                  |
+| **9**          | **Worked examples** - comparison of and guide to companion exercises                                                                                  |
 | **10**         | **Relationship to analytical ecosystems and development status** - Hand-off to downstream Pixi workflows and current validation boundaries                  |
 | **11**         | **Troubleshooting and supplementary documentation** - Diagnosing common issues and navigating repository reference files                                    |
 | **12**         | **Use of AI, credits, citation, and licence** - Attribution, licensing, and author details                                                                  |
@@ -39,13 +57,15 @@ Every biological investigation begins with a question. Before designing new lab 
 
 ### Bridging the knowledge and skills gap
 
-Over the past three to four decades, advances in molecular biology, genome science, and computing have transformed biological research. For many biologists trained before these developments, and for students entering the field today, the challenge is not just simply learning how to operate new software but it is also about understanding how different types of biological data connect and how to use them together to answer a research question.
+Over the past three to four decades, advances in molecular biology, genome science, and computing have transformed biological research. For many biologists trained before these developments, and for students entering the field today, the challenge is not simply learning how to operate new software but also understanding how different types of biological data connect and how to use them together to answer a research question.
 
 The **Biology-First Bioinformatics** framework is founded on a simple idea: understanding builds confidence, and confidence sparks curiosity and independent exploration. We designed the Pixi ecosystems not merely to package reproducible bioinformatics tools, but to lower the technical barriers to gaining hands-on experience. Discoveryflow gives biologists a practical starting point to bridge that skills gap through meaningful biological investigations, without needing to retrace the entire history of molecular biology and genomics first.
 
 ### How Discoveryflow connects to the 11 Pixi ecosystems
 
-We designed 11 Pixi ecosystems in the Biology-First Bioinformatics collection so that biologists can undertake a wide range of biological investigations on their own computers without having to become software developers or IT specialists. Each Pixi ecosystem contains a curated set of tools tailored to a specific analytical area, such as microbial genome assembly and characterisation (taxonomy_bundle), genome-resolved metagenomics (mycoflow), viral genomics (viriflow), transcriptomics (transcriptflow), protein structure prediction (foldflow), and molecular-probe design (probeflow). Biologists can use these ecosystems independently or in combination, depending on their research questions and available data.
+We designed 11 Pixi ecosystems in the Biology-First Bioinformatics collection so that biologists can undertake a wide range of biological investigations on their own computers without having to become software developers or IT specialists. Each Pixi ecosystem contains a curated set of tools tailored to a specific analytical area, such as microbial genome assembly and characterisation (taxonomy_bundle), genome-resolved metagenomics (mycoflow), viral genomics (viriflow), transcriptomics (transcriptflow), protein structure prediction (foldflow), and molecular-probe design (probeflow). Biologists can use these ecosystems independently or in combination, depending on their research questions and available data. Discoveryflow and taxonomy_bundle are public; the remaining ecosystems are at different stages of development, practical testing or planning (see the status table in the [collection overview](https://github.com/bharat1912/biology-first-bioinformatics)).
+
+Some tools, such as Kingfisher, are deliberately included in more than one ecosystem, allowing biologists to undertake investigations without having to install every ecosystem in the collection. This duplication is an intentional design decision that supports independent operation. Shared tool versions and workflow compatibility should be checked before transferring data or combining workflows.
 
 **Discoveryflow** is the starting point of this collection. It helps biologists in searching published literature and publicly available molecular data repositories, identifying records relevant to their biological questions, and logging and evaluating those results before any downstream analysis begins. Importantly, Discoveryflow is a foundational learning pathway, not a mandatory software dependency hurdle. If biologists wish to build confidence with modern molecular biology, genomics, and computational workflows, start with Discoveryflow. More experienced biologists who already possess the relevant biological understanding and computational skills can jump straight into the appropriate downstream Pixi ecosystems. Either way, both pathways are guided by the biological question and the evidence needed to address it.
 
@@ -113,7 +133,7 @@ Discoveryflow grew out of our investigations of publicly deposited sequencing da
 
 As development progressed, we tested the workflow using organisms and environments (habitats) with known accession numbers to verify that our searches retrieved the expected datasets, and we subsequently integrated Kingfisher to download selected sequencing reads. We progressively expanded the pipeline to include PubMed literature searches, Europe PMC accession extraction, and queries across functional genomics, proteomics, and metabolomics repositories. Finally, we built the interactive **Wizard** to help biologists construct the YAML plans without needing to write configuration files by hand.
 
-Our **Exercise 2** investigation also exposed an important gap in literature coverage. PubMed returned 97 records but omitted the original 1985 description of *Fervidobacterium nodosum*. Exploratory searches in **OpenAlex** recovered both that 1985 paper and the 1990 description of F. islandicum. Specifically, a broad OpenAlex search returned 1,213 matches, a title-and-abstract search returned 214, and a title-only search returned 106. (Those exploratory numbers reflect raw matches, not verified unique publications.) Live title-and-abstract retrieval subsequently yielded 214 unique OpenAlex records; reconciling them with the 97 PubMed records retained 215 scholarly records in total, 96 of which appeared in both sources
+Our **Exercise 2** investigation also exposed an important gap in literature coverage. PubMed returned 97 records but omitted the original 1985 description of *Fervidobacterium nodosum*. Exploratory searches in **OpenAlex** recovered both that 1985 paper and the 1990 description of F. islandicum. Specifically, a broad OpenAlex search returned 1,213 matches, a title-and-abstract search returned 214, and a title-only search returned 106. (Those exploratory numbers reflect raw matches, not verified unique publications.) Live title-and-abstract retrieval subsequently yielded 214 unique OpenAlex records; reconciling them with the 97 PubMed records retained 215 scholarly records in total, 96 of which appeared in both sources.
 
 As a result, OpenAlex is now built into Discoveryflow as a complementary literature source, with title-and-abstract searching set as the default. Combined discovery, reconciliation, RIS export, and Wizard guidance have all been validated for the tested plans. Europe PMC retains its distinct, optional role of extracting molecular database accessions from PubMed-linked full texts. *(See Exercise 2 for the full evidence and Section 3 for syntax rules.)*
 
@@ -182,11 +202,11 @@ Alongside technical validation records, worked examples should include clear sum
 
 Running a successful workflow does not mean a biological investigation is finished. Reading relevant papers should happen before, during, and after computational analyses. What you uncover often sparks fresh literature searches, comparative studies, or new laboratory experiments.
 
-## 1.6 Collaborative project-based fast-tracking of practical skills (refer to example 2)
+## 1.6 Collaborative project-based fast-tracking of practical skills
 
 Because biological knowledge is growing rapidly and spanning across disciplines, educators cannot rely solely on teaching separate tools in isolation. For instance, investigating opportunistic nontuberculous mycobacteria (**NTM,** occasionally referred to as mycobacteria other than tuberculosis, or **MOTT**) can quickly branch into taxonomy, ecology, physiology, host interactions, and molecular evidence. No single student can reasonably master every specialist area within one single course.
 
-To bridge this gap, we propose that educators anchor learning around a shared biological question while student groups investigate different pieces of the puzzle. Each group reads the relevant literature, examines the evidence, builds hands-on computational skills, and evaluates its results in depth. Groups then share their biological findings, methods, limitations, and new questions with the rest of the class. Discussing and piecing these insights together helps students see the bigger biological picture through their peers' work
+To bridge this gap, we propose that educators anchor learning around a shared biological question while student groups investigate different pieces of the puzzle. Each group reads the relevant literature, examines the evidence, builds hands-on computational skills, and evaluates its results in depth. Groups then share their biological findings, methods, limitations, and new questions with the rest of the class. Discussing and piecing these insights together helps students see the bigger biological picture through their peers' work.
 
 Collaborative learning supports, rather than replaces, individual practical skills. Every student still needs enough hands-on experience to understand commands, parameters, inputs and outputs, evaluate evidence and contribute independently. In this project-based fast-tracking approach, the educator guides the class from information retrieval towards knowledge synthesis, critical scientific thinking and the development of new research questions.
 
@@ -245,13 +265,13 @@ Scientific findings are published across thousands of journals. Literature datab
 
 - **OpenAlex:** A multidisciplinary scholarly information resource that indexes journal articles, books, chapters, theses, reference entries and other scholarly works. It provides bibliographic metadata, persistent OpenAlex identifiers, DOIs and other identifiers where available, citation relationships, and abstracts where indexed. Its complementary coverage is particularly valuable for discovering older experimental publications and literature outside PubMed. OpenAlex can be searched through its website or API (https://openalex.org/).
 
-- Discoveryflow now uses title-and-abstract searches by default for OpenAlex. Title-only searches are more focused, whereas broad searches can also match indexed full text and return incidental mentions. Neither database guarantees complete coverage; even a search without date restrictions can omit relevant publications.
+Discoveryflow now uses title-and-abstract searches by default for OpenAlex. Title-only searches are more focused, whereas broad searches can also match indexed full text and return incidental mentions. Neither database guarantees complete coverage; even a search without date restrictions can omit relevant publications.
 
 - **PubMed Central (PMC):** Also maintained by NCBI, PMC is a free full-text archive of biomedical and life sciences articles. Deposited articles receive a PubMed Central identifier (PMCID). A single paper may therefore carry a PMID, a PMCID, and a DOI, each serving a distinct indexing role.
 
-- Europe PMC (ePMC): Hosted by the European Bioinformatics Institute (EMBL-EBI), Europe PMC provides access to bibliographic records, abstracts, preprints, and open full-text articles. Full-text access is especially valuable for data discovery because researchers typically report dataset accession numbers in the Materials and Methods or Data Availability sections rather than in the abstract. Europe PMC applies text-mining pipelines to extract accession numbers embedded in full-text articles, linking papers directly to molecular repositories. Where full-text access is unavailable, however, accessions cited only within the body of a paper may not be detected. Within Discoveryflow, its primary role is optional discovery of additional molecular database accessions, not routine bibliographic library construction. An extracted accession is a lead to verify, not proof of sample provenance or approval for acquisition.
+- **Europe PMC (ePMC):** Hosted by the European Bioinformatics Institute (EMBL-EBI), Europe PMC provides access to bibliographic records, abstracts, preprints, and open full-text articles. Full-text access is especially valuable for data discovery because researchers typically report dataset accession numbers in the Materials and Methods or Data Availability sections rather than in the abstract. Europe PMC applies text-mining pipelines to extract accession numbers embedded in full-text articles, linking papers directly to molecular repositories. Where full-text access is unavailable, however, accessions cited only within the body of a paper may not be detected. Within Discoveryflow, its primary role is optional discovery of additional molecular database accessions, not routine bibliographic library construction. An extracted accession is a lead to verify, not proof of sample provenance or approval for acquisition.
 
-- Other literature databases: Biologists can also use multidisciplinary literature and citation databases such as Web of Science and Scopus. Web of Science, maintained by Clarivate, and Scopus, maintained by Elsevier, index publications from a broad range of scientific disciplines. In addition to retrieving bibliographic information, these databases enable biologists to examine relationships between publications through their cited references and subsequent citations. The coverage of these databases differs from that of PubMed, and access to many of their services requires an institutional or individual subscription. Google Scholar provides a freely accessible complementary web search, including older literature, but has no official general-purpose search API. Biologists may also consult nomenclatural resources such as LPSN and the reference lists of relevant papers.
+- **Other literature databases:** Biologists can also use multidisciplinary literature and citation databases such as Web of Science and Scopus. Web of Science, maintained by Clarivate, and Scopus, maintained by Elsevier, index publications from a broad range of scientific disciplines. In addition to retrieving bibliographic information, these databases enable biologists to examine relationships between publications through their cited references and subsequent citations. The coverage of these databases differs from that of PubMed, and access to many of their services requires an institutional or individual subscription. Google Scholar provides a freely accessible complementary web search, including older literature, but has no official general-purpose search API. Biologists may also consult nomenclatural resources such as LPSN and the reference lists of relevant papers.
 
 Discoveryflow v3.2.6 plans independent PubMed and OpenAlex literature searches using one shared literature plan. Europe PMC provides optional accession evidence from PubMed records and supports DOI-led discovery. The current OpenAlex reader rejects PubMed field tags and reserved syntax; incompatible plans use the documented PubMed-only pathway. Discoveryflow does not currently search Google Scholar, Web of Science or Scopus programmatically.
 
@@ -263,7 +283,7 @@ In **Exercise 2**, our unrestricted PubMed search for Fervidobacterium returned 
 
 Literature discovery and molecular accession discovery serve different but complementary goals. Bibliographic records from PubMed and OpenAlex are reconciled conservatively using strict identifiers such as DOI and PMID, keeping original records and their database provenance intact; however, similar titles alone do not justify merging records. The combined references can then be exported in **RIS format** for reference managers such as **Zotero** or **EndNote** (with NBIB remaining for PubMed records).
 
-Over time, biologists can progressively build a single cumulative library, organised into topics and subtopics, using collections, groups or tags. Reading, annotating and evaluating papers happns inside the reference manager – a biologist does not manually curate TSV files before running the combined RIS export. The v0.2 exporter protects existing output files, exports titled records and logs untitled exclusions separately. (note that the legacy PubMed-only fallback has its own curation rules). Full-text access may still depend on publisher subscriptions, and explicit approval applies only to downloading molecular data—never to importing references.
+Over time, biologists can progressively build a single cumulative library, organised into topics and subtopics, using collections, groups or tags. Reading, annotating and evaluating papers happens inside the reference manager – a biologist does not manually curate TSV files before running the combined RIS export. The v0.2 exporter protects existing output files, exports titled records and logs untitled exclusions separately (note that the legacy PubMed-only fallback has its own curation rules). Full-text access may still depend on publisher subscriptions, and explicit approval applies only to downloading molecular data—never to importing references.
 
 #### 2.1.2 Primary molecular data repositories
 
@@ -281,7 +301,7 @@ When generating sequencing, gene-expression, proteomic, or metabolomic data, res
 
 > Biologists can use these data to investigate which proteins were detected in biological samples, differences in protein abundance and other aspects of protein expression and function.
 
-- **MetaboLights and Metabolomics Workbench:** (EMBL-EBI) and the (NIH, USA) preserve metabolomic data and associated experimental protocols, analytical instrument settings, and metabolite identifications and abundance measurements.
+- **MetaboLights and Metabolomics Workbench:** MetaboLights (EMBL-EBI) and Metabolomics Workbench (NIH, USA) preserve metabolomic data and associated experimental protocols, analytical instrument settings, and metabolite identifications and abundance measurements.
 
 > Biologists can use these data to investigate metabolic responses, differences in metabolite composition and changes associated with environmental or experimental conditions.
 
@@ -297,7 +317,7 @@ However, metadata completeness and consistency depend heavily on what the origin
 
 To interpret raw or newly assembled molecular data, biologists compare their sequences against previously classified and characterised references. Specialised reference databases fulfil this role through curation-selecting, evaluating, classifying, and annotating biological data against defined scientific standards via expert review, automated pipelines, or both.
 
-For example, reference databases may group quality-filtered microbial genomes into evolutionary phylogenies, or map conserved protein domains to known enzymatic functions. In the Biology-First Bioinformatics collection, downstream analytical ecosystems such as t**axonomy_bundle** rely on several curated reference resources:
+For example, reference databases may group quality-filtered microbial genomes into evolutionary phylogenies, or map conserved protein domains to known enzymatic functions. In the Biology-First Bioinformatics collection, downstream analytical ecosystems such as **taxonomy_bundle** rely on several curated reference resources:
 
 | **Reference database or resource** | **Biological purpose**                                                                              |
 |------------------------------------|-----------------------------------------------------------------------------------------------------|
@@ -319,9 +339,9 @@ Mapping genetic and metabolic capabilities enables biologists to understand how 
 
 - **Synthetic biology:** Using characterised genes, enzymes, and pathways to design or engineer biological systems.
 
-- **Industrial biocatalysis:** Screening for candidate enzymes and investigate opportunities to improve their catalytic activity, efficiency, specificity or stability.
+- **Industrial biocatalysis:** Screening for candidate enzymes and investigating opportunities to improve their catalytic activity, efficiency, specificity or stability.
 
-- **Diagnostics and epidemiology:** Identify pathogens, investigate pathogenicity and antimicrobial resistance, and examine the transmission of infectious agents within communities.
+- **Diagnostics and epidemiology:** Identifying pathogens, investigating pathogenicity and antimicrobial resistance, and examining the transmission of infectious agents within communities.
 
 Specialised reference databases therefore provide an important foundation for transforming molecular data into biological knowledge and identifying opportunities for practical applications of that knowledge.
 
@@ -355,7 +375,7 @@ In the following sections, we describe the databases used by Discoveryflow, the 
 | OpenAlex                                | Multidisciplinary bibliographic records, abstracts where available and citation links             | OpenAlex work ID (W…), DOI, PMID where available                 | Independent guided literature discovery; title-and-abstract default                        |
 | PMC / Europe PMC                        | Accessible full text, bibliographic links and accession evidence                                  | PMCID, PMID, DOI                                                 | Optional PubMed-record accession extraction; DOI-led route                                 |
 | SRA / ENA / DDBJ read archives          | DNA or RNA sequencing reads and experiment metadata                                               | SRR/ERR/DRR (run), SRX/ERX/DRX (experiment), SRP/ERP/DRP (study) | SRA metadata search and acquisition of approved sequencing runs                            |
-| BioProject / BioSample                  | Over arching project and biological sample descriptions                                           | PRJNA / PRJEB / PRJDB; SAMN / SAMEA / SAMD                       | Follow linked metadata; not separate guided search menus                                   |
+| BioProject / BioSample                  | Overarching project and biological sample descriptions                                           | PRJNA / PRJEB / PRJDB; SAMN / SAMEA / SAMD                       | Follow linked metadata; not separate guided search menus                                   |
 | GEO                                     | Functional genomics, gene expression and processed records with links to raw reads when available | GSE (series), GSM (sample), GPL (platform)                       | Independently selectable repository (Boolean queries)                                      |
 | PRIDE / ProteomeXchange                 | Mass-spectrometry proteomics projects and files                                                   | PXD                                                              | Independently selectable repository (plain independent terms)                              |
 | MetaboLights                            | Metabolomics studies and experimental files                                                       | MTBLS                                                            | Independently selectable repository (Boolean queries)                                      |
@@ -377,7 +397,7 @@ In the following sections, we describe the databases used by Discoveryflow, the 
 
 A raw DNA sequence or mass spectrum does not, by itself, reveal its biological origin. Public repositories therefore rely on structured metadata fields—such as organism name, isolation source, geographical location, sequencing instrument, library source, and library strategy—to describe each record.
 
-**Discoveryflow searches indexed metadata fields, not the raw sequences or measurements themselves.** Consequently, a search term such as keratinase may fail to match an SRA record whose sequencing reads actually encode a keratinase gene, simply because the depositor did not include that word in the project title or sample description. Search recall is directly shaped by how depositors worded their submissions, how repositories index fields, and whether metadata tags were omitted or mislabelled. Discoveryflow organises this metadata so biologists can evaluate it before running sequence-level analyses in downstream Pixi ecosystems but Discoveryflow itself does not analyse the sequences during discovery.
+**Discoveryflow searches indexed metadata fields, not the raw sequences or measurements themselves.** Consequently, a search term such as keratinase may fail to match an SRA record whose sequencing reads actually encode a keratinase gene, simply because the depositor did not include that word in the project title or sample description. Search recall is directly shaped by how depositors worded their submissions, how repositories index fields, and whether metadata tags were omitted or mislabelled. Discoveryflow organises this metadata so biologists can evaluate it before running sequence-level analyses in downstream Pixi ecosystems, but Discoveryflow itself does not analyse the sequences during discovery.
 
 Exercise 2 illustrates this limitation: the GENOMIC/WGS search retrieved nine experiments, including a derived MAG and two records associated with a pneumococcal study. These are reasons to inspect BioSample, BioProject and the relevant publications before approving reads for isolate genome assembly. Computational classifications are suggestions, not verified evidence of cultivation. The same principle applies to functional and environmental metadata.
 
@@ -411,7 +431,7 @@ Your biological question is recorded in the project provenance, to document rese
 | **Repository**         | **Current guided input**                                                                           | **Important distinction**                                                         |
 |------------------------|----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
 | PubMed                 | Uses every Step 3 expression                                                                       | Bibliographic indexing differs from molecular archive metadata                    |
-| OpenAlex               | Compatible Step 3 expressions; title and abstract                                                  | Shared plan; field-tag and reserved syntax hold                                   |
+| OpenAlex               | Compatible Step 3 expressions; title and abstract                                                  | Shared plan; expressions with PubMed field tags or reserved characters are put on hold                                   |
 | SRA                    | Uses every Step 3 expression plus step 5 source, strategy and platform filters                     | Searches metadata, not sequence bases; one source/strategy pair applies per plan. |
 | GEO                    | Uses every Step 3 expression (gds search)                                                          | Appends a PDAT date clause if years are specified.                                |
 | MetaboLights           | Uses every Step 3 expression                                                                       | Applies repository-specific date filtering.                                       |
@@ -422,7 +442,7 @@ Repository-specific rules are important. While PubMed and OpenAlex share a liter
 
 ## 3.4 Date fields and maximum record limits
 
-In **Step 6** the biologist selects an optional start and end year. Leaving both blank applies no date restriction. If you enter only one year one endpoint is entered, each repository reader supplies its own default fallback bound, which is shown in the final **Step 8** summary
+In **Step 6** the biologist selects an optional start and end year. Leaving both blank applies no date restriction. If you enter only one year, each repository reader supplies its own default for the missing bound, which is shown in the final **Step 8** summary.
 
 | **Repository**         | **Date field / representation**             | **Missing first year**                 | **Missing last year**      |
 |------------------------|---------------------------------------------|----------------------------------------|----------------------------|
@@ -434,13 +454,13 @@ In **Step 6** the biologist selects an optional start and end year. Leaving both
 | MetaboLights           | publication_date                            | Earlier of 1990 and selected last year | Current year               |
 | Metabolomics Workbench | release_date (undated records retained)     | Earlier of 1990 and selected last year | Current year               |
 
-Remember that publication, deposition, release, and sample-collection dates are not the same thing interchangeable, and entering a future-only start year can produce an empty date interval in some readers.
+Remember that publication, deposition, release, and sample-collection dates are not interchangeable, and entering a future-only start year can produce an empty date interval in some readers.
 
 **Record caps:** By default, Discoveryflow caps retrieval at **5,000 records** per expression per literature source (hard cap **10,000** in both current readers), **5,000** per expression and platform identifier for SRA, and **500** per search for GEO, PRIDE and metabolomics repositories. Service limits, pagination, early termination and retries all affect retrieval. Keep in mind that *logical requests* are not the same as retrieved records or HTTP/API calls; always inspect planned, blocked, and executable counts alongside status files and deduplicated results.
 
 ## 3.5 Optional preliminary word tests
 
-Before launching the Wizard, a biologist can test candidate search terms using database websites or run the companion word-count scripts described in **Section 5.3.** Record the test date, exact query, and observed hit counts, keeping in mind that live database counts change over time and that preliminary word tests only check hit counts – they never download molecular datasets. This step is completely optional, and do not assume a count measured on one day will be reproduced on another day.
+Before launching the Wizard, a biologist can test candidate search terms using database websites or run the companion word-count scripts described in **Section 5.3.** Record the test date, exact query, and observed hit counts, keeping in mind that live database counts change over time and that preliminary word tests only check hit counts – they never download molecular datasets. This step is completely optional; do not assume that a count measured on one day will be reproduced on another day.
 
 # 4. Project organisation and storage
 
@@ -488,17 +508,31 @@ Once accepted, the Wizard builds the project directory tree and writes only the 
 
 - **Keep projects separate from code:** Store your project folders outside the discoveryflow software repository so personal data and results are never accidentally committed to version control.
 
-- **Use a separate drive for shared reference databases:** Large local reference databases (denoted by BIOLOGY_FIRST_DB_ROOT on workstations, according to your own installation settings) can reside on a separate drive; Discoveryflow does not require them for online discovery.
+- **Keep research data together, with provenance:** Publicly acquired data and the biologist's own experimental data can be organised within the same biological project, while retaining their respective sample identifiers, accession numbers where applicable, source information, and acquisition or generation records. Keep raw inputs distinct from derived analytical outputs.
 
-- **Never overwrite active runs:** Always create a new project or archive existing outputs before modifying and rerunning a search plan, otherwise Snakemake may reuse cached files
+- **Centralise shared reference databases:** Large local reference databases (denoted by BIOLOGY_FIRST_DB_ROOT on workstations, according to your own installation settings) can reside on a separate drive, and downstream ecosystems can access them through `db_link` where supported. This avoids maintaining unnecessary copies. Discoveryflow does not require these local reference databases for online discovery.
 
-# 5. Installation, verification and optional word tests
+- **Share project inputs where compatible:** The aim is for independent Pixi ecosystems to access the same numbered biological project structure without duplicating raw files unnecessarily. The cross-ecosystem project layout, metadata requirements and hand-offs are being reviewed and validated; do not assume that every existing workflow can already consume every other ecosystem's outputs directly.
 
-Refer to the central [Biology-First Bioinformatics installation documentation and repositories](https://github.com/bharat1912/biology-first-bioinformatics) for workstation setup, Pixi installation and your own project storage location. Do not repeat the central setup here. The example software path below assumes you installed Discoveryflow in `~/software/discoveryflow`; adapt it to your installation.
+- **Never overwrite active runs:** Always create a new project or archive existing outputs before modifying and rerunning a search plan, otherwise Snakemake may reuse cached files.
 
-## 5.1 Verify an existing Discoveryflow installation
+# 5. Installation, verification, and preliminary tests
 
-If Discoveryflow is already installed on your workstation, navigate to the repository root and run the following commands to verify that Pixi, the workflow tasks, and the required Python libraries are functioning:
+For workstation setup, Pixi installation and choosing where your projects are stored, follow the central [Biology-First Bioinformatics installation guide](https://github.com/bharat1912/biology-first-bioinformatics). This section covers what is specific to Discoveryflow. The example paths assume Discoveryflow is installed in `~/software/discoveryflow`; adapt them to your own installation.
+
+## 5.1 Install and verify Discoveryflow
+
+**Install** (once per computer):
+
+```bash
+mkdir -p ~/software
+cd ~/software
+git clone https://github.com/bharat1912/discoveryflow.git
+cd discoveryflow
+pixi install --all
+```
+
+**Verify** that Pixi, the workflow tasks and the required Python libraries are working:
 
 ```bash
 cd ~/software/discoveryflow
@@ -509,7 +543,7 @@ pixi run -e env-both python -c 'import yaml; print("YAML support OK")'
 
 **Installing Pixi environments:**
 
-Discoveryflow organises its dependencies into dedicated Pixi environments defined in pixi.toml. Before installing, inspect pixi.toml to confirm which environments are configured for your release. Depending on which stages of Discoveryflow you plan to run, you can install the default environment or specific named environments using the commands below:
+Discoveryflow organises its dependencies into dedicated Pixi environments defined in pixi.toml. `pixi install --all` (above) installs every environment and is the simplest choice. If you prefer to install only what you need, you can install the default environment or specific named environments instead:
 
 ```bash
 # Install the default environment
@@ -525,7 +559,7 @@ pixi install -e env-acquire
 
 ## 5.2 NCBI contact email and internet (network) access
 
-Stage A biological-question planning and B1 dry runs do not require live database queries. However, network access is required for retrieval and preliminary DOI lookups. PubMed requires NCBI_EMAIL; NCBI_API_KEY and OPENALEX_API_KEY are optional environment credentials. Set credentials in the execution shell; never write secrets into shared YAML or logs.
+Stage A biological-question planning and B1 dry runs do not require live database queries. However, network access is required for retrieval and preliminary DOI lookups. The released PubMed search script requires NCBI_EMAIL. NCBI_API_KEY and OPENALEX_API_KEY are supported environment credentials; configure your own keys if required by the service or its access limits. The released scripts allow these keys to be unset, but external service access requirements may change. Set credentials in the execution shell; never write secrets into shared YAML or logs.
 
 ```bash
 export NCBI_EMAIL='your-own-email@example.org'
@@ -541,14 +575,14 @@ Before launching the interactive Wizard, you can optionally test and compare que
 # Quick comparison of a single search phrase
 pixi run -e env-both check-search-words "hot spring"
 # Compare multiple terms using the editable companion script
-python3 scripts/search_word_counts.py "hot spring" "mud volcano" "produced water"
+pixi run -e env-both python scripts/search_word_counts.py "hot spring" "mud volcano" "produced water"
 ```
 
 **Interpret hit counts cautiously:** Both commands query online databases directly. Use them to see how different wording affects database matches rather than treating raw counts as proof of complete recall.
 
 **Inspecting YAML plans:** Open .yaml configuration files in a plain-text editor (such as VS Code, nano, or gedit) rather than a word processor so indentation and formatting remain intact.
 
-**Inspecting TSV tables:** Open .tsv result and review tables in LibreOffice Calc or another TSV-aware spreadsheet program. Always save an untouched backup copy of the original TSV files before curating, import using tab-separated delimiters, and format accession columns as **plain text** so identifiers are not altered automatically (e.g., converted into dates or scientific notation)..
+**Inspecting TSV tables:** Open .tsv result and review tables in LibreOffice Calc or another TSV-aware spreadsheet program. Always save an untouched backup copy of the original TSV files before curating, import using tab-separated delimiters, and format accession columns as **plain text** so identifiers are not altered automatically (e.g., converted into dates or scientific notation).
 
 **Importing into Zotero:** Import the combined .ris file into Zotero. If you use the PubMed-only fallback, import either RIS or NBIB - not both. See the separate [From RIS to scientific writing guide](docs/ZOTERO_SCIENTIFIC_WRITING.md) for details.
 
@@ -568,7 +602,7 @@ The biological-question route writes configuration plans only. DOI mode runs a p
 | **Step**                    | **What the Wizard asks**                                                                                           | **Why the biologist must make the decision**                                                    |
 |-----------------------------|--------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
 | **1. Question**             | Choose your biological question (1) or published paper DOI (2); and enter the question on one line.                | Defines research purpose separately from exact search syntax. DOI has its own route.            |
-| **2. Project filing**       | Select category (T1–T5 or Other), sub-environment, project name, and base folder.                                  | Organise outputs into durable folders. Filing never restrict your search.                       |
+| **2. Project filing**       | Select category (T1–T5 or Other), sub-environment, project name, and base folder.                                  | Organise outputs into durable folders. Filing never restricts your search.                       |
 | **3. Search expressions**   | Enter one Boolean or plain expression per line; a blank line finishes.               | Establishes exact biological terminology with zero hidden term expansion.                       |
 | **4. Data categories**      | Select broad categories (1–4, comma-separated), or press Enter for literature only.                                | PubMed and OpenAlex are planned independently; select molecular repositories only when needed.  |
 | **5. SRA settings**         | Choose library source (5A), strategy (5B), platforms (5C), record cap (5D), and optional known accessions (5E).    | Specifies exact SRA metadata criteria *(skipped if SRA was not chosen in Step 4).*              |
@@ -580,7 +614,7 @@ The biological-question route writes configuration plans only. DOI mode runs a p
 
 - **Step 1** **- Route and biological question:** Press **Enter** (or 1) for the guided biological-question route and enter your question on a single line for project provenance (*see Section 3.1)*. Choose 2 if you are starting from a single published paper via its DOI, which runs a preliminary PubMed lookup and uses a streamlined workflow.
 
-- **Step 2** **- Project filing:** Select an environmental category (T1–T5 or Other), a sub-environment, a descriptive project name, and the projects base folder you established during installation *(see Section 4)*. Make suree that the base folder sits outside the discoveryflow software directory; filing organises your folders and never alters your search queries.
+- **Step 2** **- Project filing:** Select an environmental category (T1–T5 or Other), a sub-environment, a descriptive project name, and the projects base folder you established during installation *(see Section 4)*. Make sure that the base folder sits outside the discoveryflow software directory; filing organises your folders and never alters your search queries.
 
 - **Step 3** **- Biological search expressions:** Enter one plain or Boolean expression per line and press **Enter** on an empty line when finished *(see Sections 3.2–3.3)*. The Wizard validates brackets and quotation marks locally, runs each line as an independent query, and never adds extra biological terms automatically.
 
@@ -592,7 +626,7 @@ The biological-question route writes configuration plans only. DOI mode runs a p
 
 - **Step 7** **- Additional molecular repository settings:** GEO and MetaboLights reuse your exact Step 3 Boolean expressions automatically. For PRIDE and Metabolomics Workbench, the Wizard reuses your Step 3 list automatically only if every entry is a plain word or phrase; otherwise, it prompts for a separate list of independent terms for each applicable repository. The selection summary displays the exact query text and record caps rather than category names alone.
 
-- **Step 8** **– Final review:** Review the full plan, exact filters, repository syntax, planned/blocked/executable counts and file paths. Press Y (or Enter) writes the plans, R to restart without saving and N to cancel. No main search is executed. Logical counts exclude pagination and retries; do not confuse them with API calls or retrieved records.
+- **Step 8** **– Final review:** Review the full plan, exact filters, repository syntax, planned/blocked/executable counts and file paths. Press Y (or Enter) to write the plans, R to restart without saving and N to cancel. No main search is executed. Logical counts exclude pagination and retries; do not confuse them with API calls or retrieved records.
 
 ### Step 5 reference — SRA settings
 
@@ -620,7 +654,7 @@ The biological-question route writes configuration plans only. DOI mode runs a p
 | A                                       |                    | All eight technical identifiers                   |
 | B *(default)*                           |                    | All except CAPILLARY: seven technical identifiers |
 
-Keep in mind that Source and strategy are independent depositor fields; use unrestricted options deliberately for functional questions. “All sources” and “All strategies” remove the respective filter: useful when a study contains inconsistently deposited metadata or when historical gene sequencing does not fit the listed strategies. Broader results need additional biological curation. (WGS with TRANSCRIPTOMIC source was observed in Exercise 3, and Sanger/CAPILLARY may be relevant for historical function studies. The default B platform group excludes CAPILLARY, and selecting a platform does not guarantee assembly suitability. Known accessions are positive controls, not download instructions.
+Keep in mind that source and strategy are independent depositor fields; use unrestricted options deliberately for functional questions. “All sources” and “All strategies” remove the respective filter: useful when a study contains inconsistently deposited metadata or when historical gene sequencing does not fit the listed strategies. Broader results need additional biological curation. (WGS with TRANSCRIPTOMIC source was observed in Exercise 3, and Sanger/CAPILLARY may be relevant for historical function studies. The default B platform group excludes CAPILLARY, and selecting a platform does not guarantee assembly suitability. Known accessions are positive controls, not download instructions.)
 
 ## 6.3 A1 - Examine generated plans
 
@@ -631,7 +665,7 @@ Keep in mind that Source and strategy are independent depositor fields; use unre
 | 00_project/search_request_discovery.tsv           | Biological question, accepted selections, actual repository settings, logical counts and planned status | Biologist *(provenance record)*   |
 | 00_project/NEXT_STEPS_discovery.md                | Tailored commands, prerequisites, real project paths, and cautions                                      | Biologist *(continuation guide)*  |
 
-A literature-only plan writes three files, whereas a guided molecular plan writes four. Always Inspect the YAML, request TSV and NEXT_STEPS before running any searches. *Note: The shared literature plan retains its historical filename pubmed_search.yaml and generated instructions do not automatically track task completion.)*
+A literature-only plan writes three files, whereas a guided molecular plan writes four. Always inspect the YAML, request TSV and NEXT_STEPS before running any searches. *(Note: The shared literature plan retains its historical filename pubmed_search.yaml, and generated instructions do not automatically track task completion.)*
 
 ## 6.4 A2 — Set up project shortcuts
 
@@ -648,7 +682,7 @@ Replace /path/to/your/project with the actual project root printed by the Wizard
 
 # 7. Stage B - Execute literature and molecular searches
 
-Follow only the activities included in your own project-specific NEXT_STEPS. The full molecular-plus-literature route is shown here as a general reference. (PROJECT is the folder name of your project root used in generated filenames). Before running any command double check that the required inputs exist and that the target outputs have not already been generated.
+Follow only the activities included in your own project-specific NEXT_STEPS. The full molecular-plus-literature route is shown here as a general reference. (PROJECT is the folder name of your project root used in generated filenames). Before running any command, double-check that the required inputs exist and that the target outputs have not already been generated.
 
 ```bash
 PROJECT=$(basename "$R")
@@ -682,13 +716,13 @@ pixi run literature-search "$D"
 
 The combined wrapper will refuse to start if either output directory already contains files. It stages each source separately and publishes only validated results, meaning one source can succeed even if the other fails. Existing inventories are protected rather than automatically overwritten.
 
-YYou can also run an optional offline check to verify folder structure and query syntax (though this does not check historical parameter equivalence or whether database results are up to date):
+You can also run an optional offline check to verify folder structure and query syntax (though this does not check historical parameter equivalence or whether database results are up to date):
 
 ```bash
 pixi run literature-check "$D"
 ```
 
-If PubMed completed cleanly but OpenAlex is missing, run OpenAlex on its own without repeating PubMed. Make sure the OpenAlex destination folder is empty first, and inspect any incomplete files before retrying. (a single-source run does not certify both inventories):
+If PubMed completed cleanly but OpenAlex is missing, run OpenAlex on its own without repeating PubMed. Make sure the OpenAlex destination folder is empty first, and inspect any incomplete files before retrying (a single-source run does not certify both inventories):
 
 ```bash
 pixi run openalex-search "$D"
@@ -704,7 +738,7 @@ pixi run python scripts/literature/run_literature_search.py "$D" --only pubmed
 
 ## STAGE C — Comprehend, curate and verify search results
 
-Always protect your original metadata and prior decisions – never regenerate review tables on top of existing curation. Check truncation counts and biological relevance carefully keeping in mind that complete recall is never guaranteed.
+Always protect your original metadata and prior decisions – never regenerate review tables on top of existing curation. Check truncation counts and biological relevance carefully, keeping in mind that complete recall is never guaranteed.
 
 ### C1. Generate SRA review tables
 
@@ -748,13 +782,13 @@ Inspect $D/literature/reconciled/literature_unique.tsv, $D/literature/reconciled
 pixi run literature-export "$D"
 ```
 
-The v0.2 RIS exporter writes titled records to $D/literature/zotero/references_combined.ris while untitled records stay in the reconciled inventory and are logged separately in $D/literature/zotero/references_combined_excluded.tsv (missing titles can trigger SUCCESS_WITH_WARNINGS). Existing RIS and companion TSV files are protected from overwriting so move or rename prior exports deliberately before re-running. **Exporting references to Zotero never constitutes approval to download molecular datasets.**
+The v0.2 RIS exporter writes titled records to $D/literature/zotero/references_combined.ris while untitled records stay in the reconciled inventory and are logged separately in $D/literature/zotero/references_combined_excluded.tsv (missing titles can trigger SUCCESS_WITH_WARNINGS). Existing RIS and companion TSV files are protected from overwriting, so move or rename prior exports deliberately before re-running. **Exporting references to Zotero never constitutes approval to download molecular datasets.**
 
 ### C5. Examine biological evidence and curate datasets
 
-Read the relevant papers alongside the repository metadata. Automated matches between papers and datasets are candidate leads that require biological verification - not proof of sample identity or relevance
+Read the relevant papers alongside the repository metadata. Automated matches between papers and datasets are candidate leads that require biological verification - not proof of sample identity or relevance.
 
-Optional Europe PMC accession extraction runs on PubMed records only. Because full-text availability is incomplete, text mining can miss or misread accessions, and OpenAlex-only records are not comprehensively covered. Make suree the PubMed inventory exists and preserve any previous accession evidence:
+Optional Europe PMC accession extraction runs on PubMed records only. Because full-text availability is incomplete, text mining can miss or misread accessions, and OpenAlex-only records are not comprehensively covered. Make sure the PubMed inventory exists and preserve any previous accession evidence:
 
 ```bash
 pixi run pubmed-extract-accessions "$D/literature/pubmed/pubmed_unique.tsv" "$D/reconciliation/accession_review.tsv"
@@ -835,7 +869,7 @@ Check $R/99_logs_manifests/download_manifest.tsv, the acquisition logs, and the 
 
 ## 8.1 DOI and incompatible literature expressions
 
-The DOI route retains the preliminary lookup and B2 identifier extraction so do not expect it to generate a standard SRA detailed table automatically. Similarly, incompatible OpenAlex syntax is a documented hold, rather than a failed biological search. In either case, skip the combined literature-search and literature-reconcile commands—use the explicit PubMed-only command and fallback steps below (or start a new compatible plan if you need OpenAlex):
+The DOI route retains the preliminary lookup and B2 identifier extraction, so do not expect it to generate a standard SRA detailed table automatically. Similarly, incompatible OpenAlex syntax is a documented hold, rather than a failed biological search. In either case, skip the combined literature-search and literature-reconcile commands—use the explicit PubMed-only command and fallback steps below (or start a new compatible plan if you need OpenAlex):
 
 ```bash
 pixi run python scripts/literature/run_literature_search.py "$D" --only pubmed
@@ -890,25 +924,33 @@ Refer to the companion [Worked investigations document](docs/WORKED_INVESTIGATIO
 
 These numbers reflect observed snapshots rather than predictions of current database contents. Literature counts may include articles, datasets, theses, and other works—and raw counts never establish biological relevance. The public evidence contains selected columns from archived result tables and original export validation summaries, not complete executable projects or raw molecular files.
 
-# 10. Relationship to downstream ecosystems and development status
+The three worked investigations were selected primarily because of the author's extensive research experience in thermophilic microorganisms and geothermal habitats. Discoveryflow is not restricted to these organisms or environments. The same approach can be applied to investigations of mycobacteria, microbial degradation of xenobiotics and pharmaceutical wastes, agricultural microbiology, environmental pollution, microbial ecology and numerous other biological disciplines. Additional worked investigations covering other areas are intended to be incorporated progressively.
+
+# 10. Relationship to analytical ecosystems and development status
 
 Discoveryflow discovers, organises, and supports the selection of scientific evidence—it does not assemble genomes, recover MAGs, classify taxa, analyse gene expression, predict protein structures, or model metabolic pathways. Those analytical tasks belong to the downstream ecosystems in the Biology-First Bioinformatics collection *(see the main ecosystem overview rather than duplicating full installation instructions here).*
 
 | **Example biological input or question** | **Potential downstream ecosystem**                        | **Boundary**                                                                                 |
 |------------------------------------------|-----------------------------------------------------------|----------------------------------------------------------------------------------------------|
-| Isolate reads or assembly                | taxonomy_bundle                                           | Assembly, quality, taxonomy, phylogenomics/annotation depending on tools; use suitable input |
-| Environmental shotgun reads              | mycoflow                                                  | Assembly and MAG recovery; selected MAG characterisation may use taxonomy_bundle             |
-| Viral sequences or viral MAGs            | viriflow                                                  | Viral discovery/analysis; confirm actual input requirements                                  |
-| RNA-seq measurements                     | transcriptflow                                            | Transcriptomic analysis; verify design, raw/processed files and reference requirements       |
-| Candidate enzymes from genomes/MAGs      | foldflow                                                  | Structure and enzyme investigations; prediction is not experimental validation               |
-| Candidate molecular probes               | probeflow                                                 | Probe investigations after candidate selection and verification                              |
-| Complementary omics datasets             | omicsflow or appropriate individual analytical ecosystems | Integration only when scientifically justified and technically compatible                    |
+| Isolate reads or assembly                | taxonomy_bundle *(public)*                                         | Assembly, quality, taxonomy, phylogenomics/annotation depending on tools; use suitable input |
+| Environmental shotgun reads              | mycoflow *(previously used for research; release in preparation)*                                                 | Assembly and MAG recovery; selected MAG characterisation may use taxonomy_bundle             |
+| Viral sequences or viral MAGs            | viriflow *(in preparation)*                                                 | Viral discovery/analysis; confirm actual input requirements                                  |
+| RNA-seq measurements                     | transcriptflow *(in preparation)*                                           | Transcriptomic analysis; verify design, raw/processed files and reference requirements       |
+| Candidate enzymes from genomes/MAGs      | foldflow *(in preparation)*                                                 | Structure and enzyme investigations; prediction is not experimental validation               |
+| Candidate molecular probes               | probeflow *(in preparation)*                                                | Probe investigations after candidate selection and verification                              |
+| Complementary omics datasets             | omicsflow *(planned)* or appropriate individual analytical ecosystems | Integration only when scientifically justified and technically compatible                    |
 
-These rows illustrate intended or established roles rather than guaranteeing verified end-to-end file hand-offs for every workflow. Each of the ten downstream ecosystems can be used independently once its software, reference databases, and input requirements are in place—and Discoveryflow is never mandatory when analysing your own lab-generated data.
+These rows illustrate intended or established roles rather than guaranteeing verified end-to-end file hand-offs for every workflow. The ten downstream ecosystems are designed for independent use once their software, reference databases, and input requirements are in place. Discoveryflow is never mandatory when analysing your own lab-generated data. Some workflows are still being reviewed for cross-ecosystem dependencies and validated hand-offs.
+
+### Prior biological investigations and ongoing validation
+
+Software release status should not be confused with whether an ecosystem has already been used to produce biological results. Preparatory research for an ANRF Professor grant application (which was not submitted) included reanalysis of publicly available Indian metagenomic datasets using existing analytical workflows. Examples include industrial wastewater treatment plants at Vatva and Jetpur in Gujarat and geothermal environments at Tattapani in Chhattisgarh, India. These earlier investigations are being reviewed to establish reproducible biological reference cases, reconcile analytical results with archived outputs, and establish which findings extend the original studies. They are distinct from the three Discoveryflow worked investigations. Computationally predicted functions and candidate targets must be distinguished from experimentally demonstrated biological activities.
+
+The common project structure and interoperability of Discoveryflow, taxonomy_bundle, mycoflow and viriflow are also under review. Existing ecosystem names are retained here until the planned renaming and migration of taxonomy_bundle to Taxonflow and mycoflow to MAGflow have been completed and validated.
 
 ### Development status — 16 December 2026
 
-Final v3.2.6 validation covers 330 baseline assertions, 560 candidate assertions, 29 syntax/guard checks, and two CLI walkthroughs, with 3,712 protected entries unchanged. The final live literature-only smoke test generated three files and two executable logical requests with zero blocked requests or unintended downloads. Multi-run summary v2, combined RIS exporter v0.2, literature linkage v2, and approval transfer v0.1 are all integrated. SRA, GEO, and PRIDE downloads were demonstrated on selected datasets, though not every acquisition route or downstream analysis is certified. Keep the codebase frozen for initial release review and log any subsequent edits in CHANGELOG.md.
+Final v3.2.6 validation covers 330 baseline assertions, 560 candidate assertions, 29 syntax/guard checks, and two CLI walkthroughs, with 3,712 protected entries unchanged. The final live literature-only smoke test generated three files and two executable logical requests with zero blocked requests or unintended downloads. Multi-run summary v2, combined RIS exporter v0.2, literature linkage v2, and approval transfer v0.1 are all integrated. SRA, GEO, and PRIDE downloads were demonstrated on selected datasets, though not every acquisition route or downstream analysis is certified. Subsequent software changes should be documented in CHANGELOG.md. The documentation updates do not change the software release or its validation evidence.
 
 # 11. Troubleshooting and supplementary documentation
 
@@ -930,7 +972,7 @@ pixi run python -c 'import csv,sys; f=open(sys.argv[1],newline=""); print(sum(1 
 
 See your project-specific NEXT_STEPS, companion exercises, and Zotero supplement for further guidance. Older supplementary technical documents are retained in the author's development archive.
 
-## 12. Use of AI, credits, citation and licence
+# 12. Use of AI, credits, citation and licence
 
 ### Use of AI
 
@@ -942,11 +984,15 @@ I am a biologist, not a software developer. Discoveryflow brings together tools 
 
 ### How to cite
 
-For citation, record the author (Bharat K. C. Patel), software name (Discoveryflow), exact release version or commit, and repository URL or DOI once assigned. Cite the underlying tools and data sources as well. Use the repository citation metadata once it is supplied.
+Please cite the version you used:
+
+> Patel, B. K. C. (2026). *discoveryflow: biology-first discovery of published evidence and public research data* (Version 0.5.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25369210
+
+To cite Discoveryflow in general rather than a specific version, use the all-versions DOI [10.5281/zenodo.25369209](https://doi.org/10.5281/zenodo.25369209). The **Cite this repository** button on the GitHub page provides the same citation in APA and BibTeX formats. Please also cite the underlying tools and data services you used, as listed in TOOLS_AND_CREDITS.md.
 
 ### Licence
 
-The intended licence for the files I wrote is the MIT Licence; consult the repository’s licence file before redistribution. All third-party tools installed by Discoveryflow keep their own licences, listed in TOOLS_AND_CREDITS.md. In particular, Kingfisher is licensed under GPL-3.0 and runs as a separate external program not bundled in this repository.
+The files I wrote are released under the MIT Licence (see [LICENSE](LICENSE)). All third-party tools installed by Discoveryflow keep their own licences, listed in TOOLS_AND_CREDITS.md. In particular, Kingfisher is licensed under GPL-3.0 and runs as a separate external program not bundled in this repository.
 
 ### About
 
@@ -998,7 +1044,5 @@ Bharat K. C. Patel, retired Professor, Griffith University, and retired Adjunct 
 | multirun_v2_validation.tar.gz                | Run-statistics validation                                                                |
 | Exercise 2 literature archive                | PubMed and OpenAlex source inventories                                                   |
 | 16 December live terminal records            | Final Wizard smoke test; preview/apply; RIS marker verification                          |
-
-**Pre-publication review checklist:**
 
 The public release includes selected actual-output evidence described in [examples/README.md](examples/README.md). Full historical validation archives are retained by the author and are not included in this release.
