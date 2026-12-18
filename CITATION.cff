@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use discoveryflow in your work, please cite it as below. Please also cite the tools and databases you rely on; they are listed in TOOLS_AND_CREDITS.md."
 type: software
 version: "0.5.0"
+date-released: "2026-12-18"
 title: "discoveryflow: biology-first discovery of published evidence and public research data"
 abstract: "A Pixi ecosystem that guides a biologist from a question (a site, an organism or a paper) to a reviewed record of the publications and public omics datasets that already exist, before any laboratory or analysis work. It integrates tools written by others; the wizard, search scripts, review tables and documentation are original to this repository."
 authors:
