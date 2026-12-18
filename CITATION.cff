@@ -3,6 +3,7 @@ message: "If you use discoveryflow in your work, please cite it as below. Please
 type: software
 version: "0.5.0"
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25369210"
 title: "discoveryflow: biology-first discovery of published evidence and public research data"
 abstract: "A Pixi ecosystem that guides a biologist from a question (a site, an organism or a paper) to a reviewed record of the publications and public omics datasets that already exist, before any laboratory or analysis work. It integrates tools written by others; the wizard, search scripts, review tables and documentation are original to this repository."
 authors:
