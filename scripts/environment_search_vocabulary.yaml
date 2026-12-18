@@ -1,0 +1,373 @@
+# Biology-First: editable suggestions, never automatically executed.
+# T1-T5 keys and sub-environment labels match project_layout.py exactly.
+# Expand terms here, not in the Wizard.
+schema_version: '1.0'
+description: Suggested search vocabulary. Exact environment and sub-environment headings remain authoritative in
+  project_layout.py; suggestions require explicit selection.
+environments:
+  T1:
+    Wastewater:
+      suggested_terms:
+      - wastewater                   # not counted yet
+      - wastewater treatment plant   # serves sra+biosample+bioproject+pubmed+gds ! very broad: pair it with a second word | sra=267960 pubmed=8220 gds=894 bs=374488 bp=1009
+      - activated sludge             # serves sra+biosample+bioproject+pubmed+gds | sra=61462 pubmed=13504 gds=251 bs=133401 bp=2525
+      - industrial effluent          # serves sra+biosample+bioproject+pubmed+gds | sra=198 pubmed=1105 gds=97 bs=130 bp=29
+      - effluent treatment plant     # not counted yet
+      - textile wastewater           # not counted yet
+      - sewage treatment plant       # not counted yet
+      - common effluent treatment plant # not counted yet
+      - sewage treatment             # serves sra+biosample+bioproject+pubmed | sra=20060 pubmed=5635 gds=4 bs=53813 bp=249
+      - anaerobic digestion          # serves sra+biosample+bioproject+pubmed+gds | sra=22509 pubmed=11674 gds=50 bs=8993 bp=1306
+      - WWTP                         # serves sra+biosample+bioproject+pubmed+gds | sra=20496 pubmed=5633 gds=720 bs=36630 bp=772
+      - industrial wastewater        # serves sra+biosample+bioproject+pubmed | sra=2534 pubmed=6405 gds=1 bs=3803 bp=122
+      - industrial waste             # serves sra+biosample+bioproject+pubmed | sra=235 pubmed=24418 gds=4 bs=515 bp=65
+      - municipal sewage             # serves sra+biosample+bioproject+pubmed | sra=1015 pubmed=1867 gds=2 bs=1358 bp=57
+      - domestic sewage              # serves sra+biosample+bioproject+pubmed | sra=614 pubmed=1797 gds=1 bs=469 bp=75
+      - domestic effluent            # serves pubmed | sra=13 pubmed=84 gds=1 bs=18 bp=3
+      - household wastewater         # serves sra+biosample+bioproject+pubmed+gds | sra=86 pubmed=110 gds=140 bs=87 bp=10
+      - greywater                    # serves sra+biosample+bioproject+pubmed | sra=357 pubmed=566 gds=0 bs=207 bp=28
+      - blackwater                   # serves sra+biosample+pubmed | sra=569 pubmed=630 gds=0 bs=1344 bp=8
+      - trickling filter             # serves sra+biosample+bioproject+pubmed+gds | sra=129 pubmed=341 gds=12 bs=110 bp=23
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - chemical wastewater          # serves pubmed+gds | sra=15 pubmed=242 gds=120 bs=11 bp=6
+      - chemical sludge              # serves bioproject+pubmed+gds | sra=0 pubmed=64 gds=11 bs=0 bp=152
+      - refinery effluent            # serves pubmed | sra=0 pubmed=77 gds=4 bs=0 bp=5
+      - hazardous waste              # serves pubmed | sra=3 pubmed=5701 gds=2 bs=0 bp=7
+      - xenobiotics                  # serves sra+biosample+bioproject+pubmed+gds | sra=2848 pubmed=33560 gds=617 bs=97 bp=259
+      - influent                     # serves sra+biosample+bioproject+pubmed+gds | sra=50391 pubmed=11400 gds=51 bs=54796 bp=376
+      review_exclusions: []
+    Built Environment:
+      suggested_terms:
+      - built environment microbiome # not counted yet
+      - indoor microbiome            # serves sra+biosample+bioproject+pubmed | sra=1196 pubmed=97 gds=0 bs=221 bp=20
+      - building microbiome          # not counted yet
+      - surface swab                 # not counted yet
+      - drinking water distribution system # not counted yet
+      - HVAC microbiome              # not counted yet
+      - built environment            # serves sra+biosample+bioproject+pubmed | sra=33995 pubmed=15645 gds=1 bs=26467 bp=91
+      - indoor air                   # serves sra+biosample+bioproject+pubmed+gds | sra=3557 pubmed=11948 gds=13 bs=1595 bp=60
+      - dust microbiome              # serves sra+biosample+bioproject+pubmed | sra=866 pubmed=28 gds=4 bs=121 bp=13
+      - surface biofilm              # serves sra+biosample+bioproject+pubmed+gds | sra=1985 pubmed=187 gds=558 bs=2072 bp=38
+      - HVAC system                  # serves pubmed+gds | sra=37 pubmed=220 gds=33 bs=37 bp=2
+      - urban infrastructure         # serves sra+biosample+pubmed | sra=133 pubmed=607 gds=0 bs=55 bp=3
+      review_exclusions: []
+    Plastisphere:
+      suggested_terms:
+      - plastisphere                 # serves sra+biosample+bioproject+pubmed | sra=13099 pubmed=796 gds=0 bs=8380 bp=276
+      - plastic-associated microbiome # not counted yet
+      - microplastic biofilm         # not counted yet
+      - plastic biofilm              # serves sra+biosample+pubmed+gds | sra=823 pubmed=23 gds=557 bs=737 bp=8
+      - polyethylene biofilm         # serves bioproject+pubmed | sra=14 pubmed=1885 gds=2 bs=14 bp=49
+      - microplastic colonization    # not counted yet
+      - microplastics                # serves sra+biosample+bioproject+pubmed+gds | sra=17411 pubmed=24508 gds=137 bs=3489 bp=865
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - biofouled plastic            # serves pubmed ! gds count looks inflated (check *_searched_as) | sra=0 pubmed=868 gds=117138 bs=0 bp=2
+      review_exclusions: []
+    Mine Drainage:
+      suggested_terms:
+      - acid mine drainage           # serves sra+biosample+bioproject+pubmed | sra=2777 pubmed=2284 gds=3 bs=13045 bp=235
+      - mine drainage                # not counted yet
+      - mine water                   # not counted yet
+      - mining wastewater            # not counted yet
+      - acidic mine water            # not counted yet
+      - mine tailings                # not counted yet
+      - tailings dam                 # serves biosample+pubmed | sra=36 pubmed=275 gds=0 bs=72 bp=7
+      - pyrite oxidation             # serves sra+pubmed | sra=73 pubmed=312 gds=1 bs=1 bp=8
+      - sulfate-reducing bacteria    # serves sra+biosample+bioproject+pubmed+gds | sra=738 pubmed=3608 gds=15 bs=180 bp=269
+      - acidophilic                  # serves sra+biosample+bioproject+pubmed+gds | sra=286 pubmed=3446 gds=9 bs=101 bp=174
+      - AMD                          # serves sra+biosample+bioproject+pubmed+gds | sra=8548 pubmed=22871 gds=2161 bs=47739 bp=427
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - heavy metal tolerance        # serves sra+bioproject+pubmed | sra=80 pubmed=822 gds=2 bs=9 bp=59
+      - slag                         # serves sra+biosample+bioproject+pubmed+gds | sra=711 pubmed=5439 gds=8 bs=394 bp=50
+      - fly ash                      # serves sra+bioproject+pubmed | sra=93 pubmed=7317 gds=1 bs=46 bp=18
+      review_exclusions: []
+  T2:
+    Marine & Coastal:
+      suggested_terms:
+      - marine microbiome            # serves sra+biosample+bioproject+pubmed+gds | sra=2137 pubmed=451 gds=5 bs=13779 bp=22
+      - coastal seawater             # serves sra+biosample+bioproject+pubmed+gds | sra=15774 pubmed=593 gds=50 bs=14136 bp=139
+      - marine sediment              # serves sra+biosample+bioproject+pubmed+gds | sra=80232 pubmed=2511 gds=47 bs=120180 bp=1352
+      - coastal sediment             # serves sra+biosample+bioproject+pubmed | sra=4293 pubmed=545 gds=1 bs=3814 bp=93
+      - seawater metagenome          # serves sra+biosample+bioproject ! very broad: pair it with a second word | sra=128674 pubmed=1 gds=4 bs=139848 bp=3439
+      - continental shelf sediment   # serves sra+biosample+bioproject | sra=244 pubmed=9 gds=0 bs=282 bp=22
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - coral microbiome             # serves sra+biosample+bioproject+pubmed | sra=9421 pubmed=189 gds=1 bs=1079 bp=85
+      - seagrass meadow              # serves sra+biosample+bioproject+pubmed | sra=2056 pubmed=156 gds=0 bs=2475 bp=27
+      - intertidal sediment          # serves sra+biosample+bioproject+pubmed | sra=2713 pubmed=184 gds=1 bs=2886 bp=42
+      - marine biofilm               # serves sra+biosample+bioproject+pubmed+gds | sra=5377 pubmed=178 gds=8 bs=5925 bp=63
+      - surface seawater             # serves sra+biosample+bioproject+pubmed+gds | sra=9383 pubmed=976 gds=60 bs=10644 bp=420
+      - coastal upwelling            # serves sra+biosample+bioproject+pubmed | sra=1079 pubmed=347 gds=1 bs=815 bp=30
+      - kelp forest                  # serves sra+biosample+bioproject+pubmed | sra=4116 pubmed=294 gds=0 bs=4496 bp=20
+      - sea surface microlayer       # serves sra+biosample+bioproject+pubmed+gds | sra=407 pubmed=188 gds=300 bs=805 bp=27
+      review_exclusions: []
+    Estuaries:
+      suggested_terms:
+      - estuary                      # serves sra+biosample+bioproject+pubmed+gds | sra=52087 pubmed=16885 gds=128 bs=60480 bp=2723
+      - estuarine sediment           # serves sra+biosample+bioproject+pubmed | sra=3520 pubmed=460 gds=1 bs=2570 bp=140
+      - estuarine water              # serves sra+biosample+bioproject+pubmed+gds | sra=25872 pubmed=537 gds=161 bs=31918 bp=229
+      - brackish sediment            # serves sra+biosample | sra=204 pubmed=16 gds=0 bs=286 bp=1
+      - tidal creek                  # serves sra+biosample+pubmed | sra=52 pubmed=125 gds=1 bs=122 bp=8
+      - river estuary                # serves sra+biosample+bioproject+pubmed+gds | sra=14102 pubmed=3498 gds=56 bs=14012 bp=1696
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - estuary water                # serves sra+biosample+bioproject+pubmed+gds | sra=1337 pubmed=119 gds=63 bs=793 bp=41
+      - brackish water               # serves sra+biosample+bioproject+pubmed+gds | sra=13957 pubmed=2653 gds=329 bs=15008 bp=369
+      - mangrove sediment            # serves sra+biosample+bioproject+pubmed | sra=7371 pubmed=491 gds=1 bs=14722 bp=267
+      - salt marsh                   # serves sra+biosample+bioproject+pubmed+gds | sra=11375 pubmed=1958 gds=5 bs=25057 bp=751
+      - tidal flat                   # serves sra+biosample+bioproject+pubmed | sra=2841 pubmed=856 gds=0 bs=7639 bp=1011
+      - estuarine metagenome         # serves bioproject+pubmed+gds+sra(AND-words) | sra=0 pubmed=253 gds=9 bs=0 bp=715 words=30770
+      - delta sediment               # serves sra+biosample+gds | sra=70 pubmed=16 gds=42 bs=70 bp=2
+      review_exclusions: []
+    Deep Subsea Floor:
+      suggested_terms:
+      - deep sea sediment            # serves sra+biosample+bioproject+pubmed | sra=5405 pubmed=581 gds=0 bs=7923 bp=205
+      - abyssal sediment             # serves sra+biosample+gds | sra=81 pubmed=8 gds=3105 bs=605 bp=6
+      - deep ocean sediment          # serves nothing | sra=24 pubmed=15 gds=0 bs=23 bp=6
+      - subseafloor sediment         # serves sra+biosample+bioproject+pubmed+gds | sra=252 pubmed=54 gds=3105 bs=2174 bp=43
+      - marine subsurface            # serves sra+biosample+bioproject+pubmed | sra=613 pubmed=81 gds=0 bs=625 bp=77
+      - ocean floor sediment         # serves bioproject+pubmed+sra(AND-words) | sra=0 pubmed=305 gds=0 bs=0 bp=12 words=451
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - hydrothermal vent            # serves sra+biosample+bioproject+pubmed | sra=15724 pubmed=1652 gds=4 bs=54567 bp=765
+      - cold seep                    # serves sra+biosample+bioproject+pubmed+gds | sra=9215 pubmed=465 gds=13 bs=15067 bp=421
+      - subseafloor                  # serves sra+biosample+bioproject+pubmed | sra=5188 pubmed=447 gds=0 bs=4246 bp=127
+      - hadal                        # serves sra+biosample+bioproject+pubmed | sra=4228 pubmed=444 gds=0 bs=2622 bp=82
+      - basaltic crust               # serves pubmed+gds | sra=20 pubmed=47 gds=63 bs=5 bp=8
+      - mud volcano                  # serves sra+biosample+bioproject+pubmed | sra=817 pubmed=169 gds=0 bs=1502 bp=103
+      review_exclusions: []
+    Freshwater Systems:
+      suggested_terms:
+      - freshwater microbiome        # serves sra+biosample+gds | sra=566 pubmed=18 gds=30 bs=88 bp=9
+      - freshwater lake              # serves sra+biosample+bioproject+pubmed+gds | sra=38863 pubmed=1278 gds=244 bs=112932 bp=446
+      - river water microbiome       # serves sra+biosample+gds | sra=230 pubmed=2 gds=27 bs=68 bp=3
+      - lake sediment                # serves sra+biosample+bioproject+pubmed | sra=21535 pubmed=1300 gds=3 bs=27706 bp=343
+      - reservoir sediment           # serves sra+biosample+bioproject+pubmed | sra=743 pubmed=113 gds=0 bs=541 bp=15
+      - freshwater sediment          # serves sra+biosample+bioproject+pubmed+gds | sra=9151 pubmed=457 gds=981 bs=30166 bp=1070
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - river water                  # serves sra+biosample+bioproject+pubmed+gds | sra=38714 pubmed=13087 gds=728 bs=28661 bp=382
+      - freshwater metagenome        # serves sra+biosample+bioproject ! very broad: pair it with a second word | sra=207331 pubmed=1 gds=2 bs=276962 bp=2893
+      - wetland                      # serves sra+biosample+bioproject+pubmed+gds | sra=62074 pubmed=32534 gds=63 bs=70061 bp=3209
+      - lake water column            # serves sra+biosample+pubmed+gds | sra=1220 pubmed=37 gds=87 bs=1754 bp=2
+      - stream biofilm               # serves sra+biosample+bioproject+pubmed+gds | sra=3462 pubmed=100 gds=26 bs=1564 bp=27
+      - cyanobacterial bloom         # serves sra+biosample+bioproject+pubmed | sra=2029 pubmed=818 gds=1 bs=541 bp=91
+      review_exclusions: []
+  T3:
+    Geothermal & Hot Springs:
+      suggested_terms:
+      - geothermal                   # serves sra+biosample+bioproject+pubmed | sra=6530 pubmed=3021 gds=1 bs=5883 bp=375
+      - geothermal spring            # serves sra+biosample+bioproject+pubmed+gds | sra=1478 pubmed=112 gds=7 bs=2755 bp=45
+      - hot spring                   # serves sra+biosample+bioproject+pubmed+gds | sra=12407 pubmed=2119 gds=7 bs=43943 bp=2972
+      - thermal spring               # serves sra+biosample+bioproject+pubmed+gds | sra=546 pubmed=260 gds=118 bs=908 bp=29
+      - geothermal water             # serves sra+biosample+bioproject+pubmed | sra=142 pubmed=171 gds=1 bs=708 bp=52
+      - thermal groundwater          # serves sra(AND-words) | sra=0 pubmed=19 gds=2 bs=1 bp=1 words=123
+      - deep subsurface hot water    # serves pubmed | sra=0 pubmed=47 gds=0 bs=0 bp=3 words=0
+      - deep thermal bore            # serves pubmed | sra=0 pubmed=158 gds=4 bs=0 bp=1 words=6
+      - geothermal bore well         # serves pubmed | sra=0 pubmed=20 gds=0 bs=0 bp=0 words=2
+      - thermal well                 # serves bioproject+gds | sra=13 pubmed=16 gds=330 bs=4 bp=175
+      - artesian thermal well        # serves gds | sra=0 pubmed=15 gds=330 bs=0 bp=1 words=0
+      - deep seated hot water        # serves nothing | sra=0 pubmed=18 gds=0 bs=0 bp=0 words=0
+      - thermal borewell             # serves bioproject ! gds count looks inflated (check *_searched_as) | sra=0 pubmed=0 gds=5486 bs=0 bp=1857 words=0
+      - formation water              # serves sra+biosample+bioproject+pubmed ! gds count looks inflated (check *_searched_as) | sra=507 pubmed=374 gds=37815 bs=1029 bp=43
+      - geothermal power station     # serves nothing | sra=0 pubmed=18 gds=0 bs=0 bp=0 words=0
+      - oil field produced water     # serves sra+pubmed | sra=60 pubmed=23 gds=0 bs=46 bp=2
+      # Great Artesian Basin (added 20 Oct 2026). Tested against known GAB records in SRA: these words
+      # are how depositors describe the samples; the name "Great Artesian Basin" itself missed most.
+      # Names such as GAB, Great Artesian Basin and Surat Basin are Specific names in the wizard, not habitat words.
+      - artesian                     # serves sra+biosample+bioproject+pubmed | sra=135 pubmed=336 gds=0 bs=151 bp=30
+      - artesian bore                # serves bioproject+pubmed ! gds count looks inflated (check *_searched_as) | sra=0 pubmed=29 gds=453309 bs=0 bp=16 words=17
+      - artesian groundwater         # serves gds | sra=12 pubmed=10 gds=142 bs=3 bp=2
+      - bore well                    # serves bioproject+pubmed ! gds count looks inflated (check *_searched_as) | sra=9 pubmed=76 gds=67833 bs=45 bp=17
+      - bore water                   # serves pubmed ! gds count looks inflated (check *_searched_as) | sra=20 pubmed=33 gds=37514 bs=10 bp=3
+      - coal seam gas                # serves bioproject+pubmed | sra=0 pubmed=116 gds=0 bs=13 bp=23 words=0
+      - coal bed methane             # serves pubmed | sra=38 pubmed=138 gds=0 bs=41 bp=9
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - solfatara                    # serves sra+pubmed | sra=51 pubmed=71 gds=1 bs=45 bp=7
+      - travertine                   # serves sra+biosample+bioproject+pubmed | sra=194 pubmed=168 gds=0 bs=1488 bp=13
+      - thermal pool                 # serves biosample+pubmed+gds | sra=2 pubmed=20 gds=2213 bs=367 bp=3
+      - fumarole                     # serves sra+biosample+bioproject+pubmed | sra=137 pubmed=215 gds=0 bs=351 bp=19
+      - Yellowstone                  # serves sra+biosample+bioproject+pubmed+gds | sra=12996 pubmed=1276 gds=53 bs=11308 bp=2161
+      review_exclusions: []
+    Glaciers:
+      suggested_terms:
+      - glacier ice                  # serves sra+biosample+bioproject+pubmed+gds | sra=471 pubmed=198 gds=9 bs=370 bp=86
+      - glacial meltwater            # serves sra+biosample+pubmed+gds | sra=147 pubmed=159 gds=489 bs=87 bp=7
+      - cryoconite                   # serves sra+biosample+bioproject+pubmed | sra=3492 pubmed=210 gds=0 bs=4261 bp=80
+      - glacial sediment             # serves bioproject | sra=1 pubmed=18 gds=0 bs=28 bp=10
+      - supraglacial                 # serves sra+biosample+bioproject+pubmed | sra=1037 pubmed=169 gds=0 bs=574 bp=100
+      - subglacial water             # serves sra+pubmed ! gds count looks inflated (check *_searched_as) | sra=67 pubmed=48 gds=550025 bs=19 bp=3
+      - glacier microbiome           # serves sra+biosample | sra=87 pubmed=5 gds=0 bs=74 bp=1
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - subglacial                   # serves sra+biosample+bioproject+pubmed | sra=339 pubmed=422 gds=0 bs=1680 bp=44
+      - snow microbiome              # serves sra | sra=117 pubmed=12 gds=1 bs=18 bp=8
+      - sea ice                      # serves sra+biosample+bioproject+pubmed | sra=7096 pubmed=2938 gds=1 bs=6193 bp=339
+      - ice core                     # serves sra+biosample+bioproject+pubmed+gds | sra=877 pubmed=738 gds=4657 bs=2882 bp=17
+      - glacier forefield            # serves sra+biosample+bioproject+pubmed+gds | sra=2739 pubmed=87 gds=9 bs=2702 bp=42
+      review_exclusions: []
+    Hyperarid Deserts:
+      suggested_terms:
+      - hyperarid desert             # serves sra+biosample+pubmed+gds | sra=232 pubmed=31 gds=684 bs=165 bp=4
+      - desert soil microbiome       # serves pubmed+sra(AND-words) | sra=0 pubmed=495 gds=0 bs=0 bp=1 words=7680
+      - arid soil                    # serves sra+biosample+bioproject+pubmed | sra=755 pubmed=155 gds=1 bs=208 bp=27
+      - Atacama Desert               # serves sra+biosample+bioproject+pubmed+gds | sra=2592 pubmed=729 gds=46 bs=3152 bp=164
+      - desert crust                 # serves bioproject+gds+sra(AND-words) | sra=0 pubmed=11 gds=53 bs=0 bp=96 words=2244
+      - biological soil crust        # serves sra+biosample+bioproject+pubmed+gds | sra=2684 pubmed=214 gds=53 bs=1811 bp=111
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - Atacama                      # serves sra+biosample+bioproject+pubmed+gds | sra=5758 pubmed=1520 gds=46 bs=6335 bp=209
+      - desert soil                  # serves sra+biosample+bioproject+pubmed | sra=6329 pubmed=451 gds=1 bs=12393 bp=151
+      - hypolith                     # serves sra+biosample+pubmed | sra=288 pubmed=69 gds=0 bs=274 bp=6
+      - endolithic                   # serves sra+biosample+bioproject+pubmed | sra=1231 pubmed=416 gds=0 bs=465 bp=80
+      - Namib                        # serves sra+biosample+bioproject+pubmed | sra=1035 pubmed=255 gds=0 bs=553 bp=39
+      - salt flat                    # serves sra+biosample+bioproject+pubmed+gds | sra=137 pubmed=78 gds=1347 bs=348 bp=43
+      review_exclusions: []
+    Aerobiome:
+      suggested_terms:
+      - aerobiome                    # serves sra+biosample+bioproject+pubmed | sra=1570 pubmed=72 gds=0 bs=848 bp=16
+      - airborne microbiome          # serves sra+bioproject+pubmed | sra=710 pubmed=47 gds=0 bs=0 bp=17
+      - air microbiome               # serves sra+biosample+bioproject+pubmed+gds | sra=2562 pubmed=36 gds=50 bs=583 bp=28
+      - atmospheric bioaerosol       # serves sra | sra=54 pubmed=9 gds=0 bs=0 bp=1
+      - aerosol microbiome           # serves sra+biosample | sra=96 pubmed=10 gds=0 bs=54 bp=9
+      - airborne bacteria            # serves sra+biosample+bioproject+pubmed+gds | sra=2986 pubmed=948 gds=53 bs=493 bp=76
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - bioaerosol                   # serves sra+biosample+bioproject+pubmed | sra=2775 pubmed=3055 gds=1 bs=1454 bp=87
+      - atmospheric microbiome       # serves sra | sra=1422 pubmed=18 gds=0 bs=1 bp=5
+      - cloud water                  # serves bioproject+pubmed+gds | sra=48 pubmed=190 gds=280 bs=28 bp=10
+      - air sampling                 # serves sra+bioproject+pubmed+gds | sra=862 pubmed=2842 gds=3976 bs=46 bp=39
+      - dust storm                   # serves pubmed | sra=7 pubmed=477 gds=0 bs=0 bp=1
+      - rain microbiome              # serves bioproject+pubmed+sra(AND-words) | sra=0 pubmed=250 gds=1 bs=0 bp=21 words=7007
+      - aeolian dust                 # serves sra+pubmed | sra=66 pubmed=85 gds=1 bs=14 bp=2
+      - airborne microbial           # serves sra+biosample+bioproject+pubmed | sra=1963 pubmed=288 gds=3 bs=342 bp=54
+      review_exclusions: []
+  T4:
+    Agricultural & Rhizosphere:
+      suggested_terms:
+      - rhizosphere                  # serves sra+biosample+bioproject+pubmed+gds ! very broad: pair it with a second word | sra=488575 pubmed=23371 gds=303 bs=339150 bp=11202
+      - agricultural soil            # serves sra+biosample+bioproject+pubmed+gds ! very broad: pair it with a second word | sra=108321 pubmed=4336 gds=122 bs=90767 bp=515
+      - root-associated microbiome   # serves sra+biosample+bioproject+pubmed | sra=3675 pubmed=150 gds=1 bs=231 bp=107
+      - rhizosphere soil             # serves sra+biosample+bioproject+pubmed+gds ! very broad: pair it with a second word | sra=153132 pubmed=4775 gds=20 bs=105339 bp=3323
+      - crop soil                    # serves sra+biosample+bioproject+pubmed+gds | sra=4111 pubmed=315 gds=1328 bs=534 bp=25
+      - plant root microbiome        # serves sra+biosample+bioproject+pubmed+gds | sra=376 pubmed=21 gds=357 bs=938 bp=15
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - bulk soil                    # serves sra+biosample+bioproject+pubmed+gds ! very broad: pair it with a second word | sra=125212 pubmed=2051 gds=110 bs=93450 bp=1208
+      - root endosphere              # serves sra+biosample+bioproject+pubmed | sra=18732 pubmed=290 gds=1 bs=20203 bp=175
+      - phyllosphere                 # serves sra+biosample+bioproject+pubmed+gds ! very broad: pair it with a second word | sra=100448 pubmed=2112 gds=24 bs=54789 bp=1515
+      - compost                      # serves sra+biosample+bioproject+pubmed+gds | sra=40682 pubmed=14577 gds=4412 bs=37845 bp=1544
+      - biochar                      # serves sra+biosample+bioproject+pubmed+gds | sra=22507 pubmed=17759 gds=48 bs=7961 bp=1015
+      - root nodule                  # serves sra+biosample+bioproject+pubmed+gds | sra=8963 pubmed=1675 gds=366 bs=10094 bp=329
+      review_exclusions: []
+    Forest Soils:
+      suggested_terms:
+      - forest soil                  # serves sra+biosample+bioproject+pubmed+gds ! very broad: pair it with a second word | sra=102555 pubmed=2449 gds=276 bs=71303 bp=2278
+      - forest soil microbiome       # serves sra+biosample+gds | sra=2138 pubmed=13 gds=38 bs=198 bp=9
+      - woodland soil                # serves sra+biosample+bioproject+pubmed | sra=1983 pubmed=42 gds=1 bs=430 bp=26
+      - forest litter microbiome     # serves bioproject+pubmed+sra(AND-words) | sra=0 pubmed=182 gds=0 bs=0 bp=11 words=2589
+      - forest floor soil            # serves sra+bioproject | sra=151 pubmed=11 gds=2 bs=0 bp=23
+      - temperate forest soil        # serves sra+biosample+bioproject+pubmed | sra=4238 pubmed=31 gds=2 bs=368 bp=18
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - leaf litter                  # serves sra+biosample+bioproject+pubmed+gds | sra=20703 pubmed=2788 gds=43 bs=18910 bp=945
+      - ectomycorrhizal              # serves sra+biosample+bioproject+pubmed+gds | sra=27864 pubmed=3853 gds=217 bs=5529 bp=1080
+      - tropical forest soil         # serves sra+biosample+bioproject+pubmed | sra=888 pubmed=51 gds=2 bs=702 bp=122
+      - boreal forest                # serves sra+biosample+bioproject+pubmed+gds | sra=16841 pubmed=1586 gds=5 bs=12109 bp=200
+      - peat                         # serves sra+biosample+bioproject ! pubmed count looks inflated (check *_searched_as); gds count looks inflated (check *_searched_as) | sra=30886 pubmed=334387 gds=65946 bs=48923 bp=2374
+      - wood decay                   # serves sra+biosample+bioproject+pubmed+gds | sra=8398 pubmed=657 gds=78 bs=13800 bp=218
+      review_exclusions: []
+    Deep Terrestrial:
+      suggested_terms:
+      - deep terrestrial subsurface  # serves bioproject+pubmed | sra=35 pubmed=56 gds=0 bs=20 bp=54
+      - deep subsurface rock         # serves sra+biosample+bioproject | sra=123 pubmed=4 gds=0 bs=100 bp=190
+      - deep aquifer                 # serves sra+biosample+bioproject+pubmed+gds | sra=743 pubmed=145 gds=36 bs=963 bp=28
+      - terrestrial deep biosphere   # serves sra+biosample | sra=69 pubmed=11 gds=0 bs=69 bp=2
+      - subsurface groundwater       # serves sra+biosample+bioproject+pubmed | sra=2579 pubmed=43 gds=0 bs=3068 bp=66
+      - deep borehole microbiome     # serves pubmed+sra(AND-words) | sra=0 pubmed=27 gds=0 bs=0 bp=1 words=71
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - deep subsurface              # serves sra+biosample+bioproject+pubmed | sra=5520 pubmed=600 gds=0 bs=10634 bp=826
+      - groundwater                  # serves sra+biosample+bioproject+pubmed+gds | sra=35710 pubmed=42904 gds=142 bs=57297 bp=3678
+      - aquifer                      # serves sra+biosample+bioproject+pubmed+gds | sra=15518 pubmed=45559 gds=155 bs=25528 bp=632
+      - borehole                     # serves sra+biosample+bioproject+pubmed+gds | sra=2739 pubmed=2553 gds=9 bs=4490 bp=109
+      - fracture fluid               # serves sra+biosample+pubmed+gds | sra=88 pubmed=29 gds=15 bs=513 bp=7
+      - gold mine                    # serves sra+biosample+bioproject+pubmed | sra=299 pubmed=884 gds=1 bs=306 bp=49
+      - serpentinizing               # serves sra+biosample+bioproject+pubmed | sra=142 pubmed=4486 gds=0 bs=217 bp=23
+      - oil reservoir                # serves sra+biosample+bioproject+pubmed | sra=2071 pubmed=473 gds=1 bs=1452 bp=152
+      review_exclusions: []
+    Cave Systems:
+      suggested_terms:
+      - cave microbiome              # serves sra+biosample+bioproject | sra=167 pubmed=16 gds=0 bs=198 bp=11
+      - cave sediment                # serves sra+biosample+bioproject+pubmed | sra=435 pubmed=30 gds=0 bs=2902 bp=14
+      - cave biofilm                 # serves bioproject+pubmed+sra(AND-words) | sra=0 pubmed=124 gds=0 bs=0 bp=22 words=847
+      - karst cave                   # serves sra+biosample+bioproject+pubmed | sra=932 pubmed=175 gds=0 bs=560 bp=46
+      - speleothem microbiome        # serves pubmed ! gds count looks inflated (check *_searched_as) | sra=0 pubmed=24 gds=5055 bs=0 bp=1 words=1
+      - subterranean cave            # serves nothing | sra=8 pubmed=7 gds=2 bs=28 bp=1
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - cave                         # serves sra+biosample+bioproject+pubmed+gds | sra=28419 pubmed=15215 gds=169 bs=29854 bp=1017
+      - speleothem                   # serves sra+biosample+bioproject+pubmed | sra=80 pubmed=393 gds=0 bs=117 bp=15
+      - karst                        # serves sra+biosample+bioproject+pubmed+gds | sra=12884 pubmed=8152 gds=40 bs=6767 bp=461
+      - lava tube                    # serves sra+biosample+bioproject+pubmed | sra=102 pubmed=53 gds=0 bs=54 bp=12
+      - moonmilk                     # serves sra+biosample+bioproject+pubmed | sra=112 pubmed=35 gds=0 bs=365 bp=13
+      - sulfidic cave                # serves biosample | sra=19 pubmed=18 gds=0 bs=362 bp=4
+      review_exclusions: []
+  T5:
+    Wildlife Gut Microbiomes:
+      suggested_terms:
+      - wildlife gut microbiome      # serves bioproject+sra(AND-words) | sra=0 pubmed=6 gds=0 bs=0 bp=90 words=2338
+      - wild animal gut              # serves sra(AND-words) | sra=0 pubmed=9 gds=0 bs=0 bp=2 words=29541
+      - animal fecal microbiome      # serves bioproject+pubmed+gds+sra(AND-words) | sra=0 pubmed=19651 gds=1358 bs=0 bp=156 words=120640
+      - wildlife intestinal microbiome # serves pubmed | sra=0 pubmed=2393 gds=0 bs=0 bp=3 words=20
+      - wild vertebrate gut          # serves bioproject+pubmed+gds+sra(AND-words) | sra=0 pubmed=4549 gds=937 bs=0 bp=11 words=1815
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - bat guano                    # serves sra+biosample+bioproject+pubmed | sra=5653 pubmed=179 gds=0 bs=4918 bp=32
+      - avian gut                    # serves sra+biosample+bioproject+pubmed+gds | sra=479 pubmed=153 gds=256 bs=60 bp=21
+      - primate gut                  # serves sra+biosample+bioproject+pubmed | sra=1538 pubmed=46 gds=2 bs=1219 bp=17
+      - koala gut                    # serves bioproject+sra(AND-words) | sra=0 pubmed=8 gds=1 bs=0 bp=13 words=2132
+      - marsupial gut                # serves sra(AND-words) | sra=0 pubmed=1 gds=3 bs=0 bp=7 words=102
+      - insect gut                   # serves sra+biosample+bioproject+pubmed+gds | sra=9337 pubmed=732 gds=12 bs=34651 bp=494
+      - wild mouse gut               # serves sra+gds | sra=202 pubmed=7 gds=841 bs=0 bp=3
+      review_exclusions: []
+    Traditional Food Fermentation:
+      suggested_terms:
+      - traditional fermented food   # serves sra+biosample+bioproject+pubmed+gds | sra=147 pubmed=296 gds=35 bs=52 bp=58
+      - food fermentation microbiome # serves bioproject+pubmed+gds+sra(AND-words) | sra=0 pubmed=10789 gds=10 bs=0 bp=94 words=8788
+      - fermented food microbiota    # serves nothing | sra=10 pubmed=10 gds=2 bs=0 bp=4
+      - traditional fermentation     # serves sra+bioproject+pubmed+gds | sra=68 pubmed=430 gds=17 bs=5 bp=42
+      - fermented milk microbiome    # serves bioproject+pubmed+sra(AND-words) | sra=0 pubmed=1697 gds=2 bs=0 bp=25 words=38669
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - fermented food               # serves sra+biosample+bioproject+pubmed | sra=8311 pubmed=2179 gds=3 bs=3175 bp=271
+      - kimchi                       # serves sra+biosample+bioproject+pubmed+gds | sra=6162 pubmed=2284 gds=31 bs=2898 bp=342
+      - sourdough                    # serves sra+biosample+bioproject+pubmed+gds | sra=7686 pubmed=1357 gds=138 bs=6082 bp=141
+      - kefir                        # serves sra+biosample+bioproject+pubmed+gds | sra=6653 pubmed=1464 gds=5 bs=2873 bp=166
+      - cheese rind                  # serves sra+biosample+bioproject+pubmed | sra=3337 pubmed=83 gds=1 bs=3534 bp=27
+      - tempeh                       # serves sra+biosample+bioproject+pubmed+gds | sra=1866 pubmed=12978 gds=583 bs=83 bp=13
+      - miso                         # serves sra+biosample+bioproject+pubmed+gds | sra=1307 pubmed=13765 gds=583 bs=515 bp=33
+      - kombucha                     # serves sra+biosample+bioproject+pubmed+gds | sra=4013 pubmed=705 gds=19 bs=1350 bp=100
+      review_exclusions: []
+    Zoonotic Interfaces:
+      suggested_terms:
+      - zoonotic interface           # serves bioproject+pubmed+gds+sra(AND-words) | sra=0 pubmed=1353 gds=9 bs=0 bp=28 words=287
+      - animal human interface       # serves pubmed+sra(AND-words) ! gds count looks inflated (check *_searched_as) | sra=0 pubmed=200 gds=22684 bs=0 bp=9 words=1047
+      - zoonotic pathogen microbiome # serves bioproject+pubmed+sra(AND-words) | sra=0 pubmed=767 gds=1 bs=0 bp=15 words=180
+      - livestock human interface    # serves pubmed | sra=0 pubmed=76 gds=1 bs=0 bp=2 words=0
+      - wildlife livestock interface # serves sra+pubmed | sra=178 pubmed=258 gds=0 bs=11 bp=8
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - wet market                   # serves sra+biosample+bioproject+pubmed | sra=1093 pubmed=154 gds=0 bs=1620 bp=10
+      - livestock interface          # serves sra+bioproject+pubmed | sra=178 pubmed=295 gds=1 bs=11 bp=10
+      - bat virome                   # serves sra+pubmed | sra=151 pubmed=25 gds=0 bs=1 bp=3
+      - rodent reservoir             # serves pubmed+gds+sra(AND-words) | sra=0 pubmed=190 gds=390 bs=0 bp=1 words=3565
+      - slaughterhouse               # serves sra+biosample+bioproject+pubmed+gds | sra=5657 pubmed=12335 gds=3877 bs=5992 bp=201
+      - tick microbiome              # serves sra+biosample+bioproject+pubmed | sra=1203 pubmed=114 gds=0 bs=664 bp=33
+      - mosquito microbiome          # serves sra+biosample+bioproject+pubmed | sra=2580 pubmed=65 gds=1 bs=366 bp=18
+      - bushmeat                     # serves sra+biosample+pubmed | sra=160 pubmed=418 gds=0 bs=140 bp=8
+      review_exclusions: []
+    Aquaculture:
+      suggested_terms:
+      - aquaculture microbiome       # serves sra+biosample | sra=248 pubmed=10 gds=2 bs=196 bp=4
+      - aquaculture sediment         # serves sra+biosample+bioproject+pubmed+gds | sra=205 pubmed=26 gds=635 bs=181 bp=11
+      - fish gut microbiome          # serves sra+biosample+bioproject+pubmed | sra=3790 pubmed=73 gds=1 bs=2230 bp=31
+      - aquaculture pond             # serves sra+biosample+bioproject+pubmed+gds | sra=4572 pubmed=239 gds=54 bs=2844 bp=72
+      - shrimp pond microbiome       # serves pubmed+sra(AND-words) | sra=0 pubmed=72 gds=0 bs=0 bp=7 words=261
+      - aquaculture water            # serves sra+biosample+bioproject+pubmed+gds | sra=2739 pubmed=395 gds=26 bs=1645 bp=94
+      # Added 22 Oct 2026 from profile_terms.py counts; 'serves' = databases where the word reaches enough records
+      - aquaculture                  # serves sra+biosample+bioproject+pubmed+gds | sra=78404 pubmed=64877 gds=2947 bs=44926 bp=3846
+      - fish gut                     # serves sra+biosample+bioproject+pubmed | sra=31080 pubmed=580 gds=2 bs=42955 bp=511
+      - shrimp pond                  # serves sra+biosample+bioproject+pubmed+gds | sra=2184 pubmed=115 gds=17 bs=1600 bp=38
+      - biofloc                      # serves sra+biosample+bioproject+pubmed+gds | sra=2514 pubmed=63507 gds=2947 bs=2300 bp=156
+      - recirculating aquaculture    # serves sra+biosample+bioproject+pubmed+gds | sra=5506 pubmed=644 gds=353 bs=3345 bp=165
+      - oyster                       # serves sra+biosample+bioproject+pubmed+gds | sra=37525 pubmed=12865 gds=745 bs=21907 bp=845
+      - salmon gut                   # serves sra+biosample+bioproject+pubmed+gds | sra=5342 pubmed=29 gds=21 bs=1220 bp=41
+      - pond water                   # serves sra+biosample+bioproject+pubmed+gds | sra=26668 pubmed=1352 gds=32 bs=21987 bp=561
+      review_exclusions: []

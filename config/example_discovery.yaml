@@ -1,0 +1,78 @@
+# =============================================================================
+# discoveryflow - example combined discovery YAML
+#
+# One YAML, one command:
+#   pixi run -e env-both run-discovery config/example_discovery.yaml
+#
+# Include only the sections you want. Delete a section to skip that search.
+#   search:            -> single-omics (SRA/ENA reads)   -> 01_discovery/sra/
+#   transcriptomics:   -> multi-omics (GEO)              -> 01_discovery/multiomics/
+#   proteomics:        -> multi-omics (PRIDE)            -> 01_discovery/multiomics/
+#   metabolomics:      -> multi-omics (MetaboLights, Metabolomics Workbench)
+#
+# Discovery only: this finds datasets and lists them. Nothing is downloaded.
+# =============================================================================
+
+project:
+  id: river_resistome_demo                       # letters, numbers, _ or -
+  project_root: /path/to/your/projects/river_resistome_demo   # absolute path
+  # Output folders are made automatically inside project_root:
+  #   01_discovery/sra/  and  01_discovery/multiomics/
+
+# What kind of question is this?
+#   site     = a place: who is there and what are they doing
+#   organism = one taxon: how does it work
+question: site
+
+ncbi_email: you@example.org        # NCBI asks for a contact email (GEO search)
+
+# -----------------------------------------------------------------------------
+# SINGLE-OMICS: raw sequencing runs in SRA / ENA (shotgun metagenomes -> MAGs)
+# -----------------------------------------------------------------------------
+mode: search
+search:
+  database: sra                    # sra | ena | geo
+  queries:
+    - id: Q001
+      category: core
+      text: '"river water" AND metagenome AND antibiotic resistance'
+    - id: Q002
+      category: core
+      text: 'river AND resistome'
+  platforms: [ILLUMINA, MGI]       # MGI = BGISEQ + DNBSEQ; also ONT, PACBIO, ROCHE_454 ...
+  common_filters:
+    max: 200
+    detailed: true
+    strategy: WGS                  # shotgun only (amplicons get their own module later)
+    source: METAGENOMIC
+    publication_date: 01-01-2015:31-12-2026   # dd-mm-yyyy:dd-mm-yyyy
+
+# -----------------------------------------------------------------------------
+# MULTI-OMICS: processed functional data in other repositories
+# Check the endpoint URLs against a YAML your existing multi-omics wizard wrote;
+# the Snakefile uses whatever is given here.
+# -----------------------------------------------------------------------------
+transcriptomics:
+  geo:
+    queries:
+      - 'river metatranscriptome'
+    max_records: 50
+
+proteomics:
+  proteomexchange:
+    endpoint: https://www.ebi.ac.uk/pride/ws/archive/v2/search/projects
+    queries:
+      - 'river water'
+    max_records: 50
+
+metabolomics:
+  metabolights:
+    endpoint: https://www.ebi.ac.uk/ebisearch/ws/rest/metabolights
+    queries:
+      - 'river water'
+    max_records: 50
+  metabolomics_workbench:
+    endpoint: https://www.metabolomicsworkbench.org/rest/study/study_title/{query}/summary
+    queries:
+      - 'river'
+    max_records: 50

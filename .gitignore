@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.pixi/
+.snakemake/
+*.fastq
+*.fastq.gz
+*.sra
+.DS_Store
+*_backup.toml
+TO_DELETE_LATER/
+.env
+
+# Local credentials
+.env.*
+credentials.env
+credentials.json
+
+# Development backups and logs
+pixi.toml.pre_*
+*.log
+*.part
+
+# Local acquisition output
+/acquire/
+/validation_reports/
+
+/validation/

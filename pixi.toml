@@ -1,0 +1,140 @@
+# =============================================================================
+# discoveryflow : Biology-First knowledge-discovery ecosystem
+# Version 0.5 - one combined YAML, one command (run-discovery)
+# =============================================================================
+
+[project]
+name = "discoveryflow"
+version = "0.5.0"
+description = "Biology-First knowledge discovery: one YAML drives single-omics (SRA/ENA) and multi-omics (GEO, PRIDE, metabolomics) searches, each with its own output folder"
+authors = ["Bharat Patel"]
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+# Shared dependencies used by the Wizard and literature pathway.
+[dependencies]
+python = "3.12.*"
+# python = "*"
+pyyaml = "*"
+pandas = "*"
+requests = "*"
+biopython = "*"
+snakemake = "*"
+jq = "*"
+entrez-direct = "*"
+ncbi-datasets-cli = "*"
+
+# Single-omics environmental discovery: T1-T5 context -> SRA/ENA metadata and raw-read discovery.
+[feature.single-omics.dependencies]
+pysradb = "2.5.1.*"   # helpers.py and Snakefile_SRAsearch.smk are written for 2.5.1
+
+# Organism/process multi-omics discovery: GEO / PRIDE / MetaboLights / Metabolomics Workbench.
+[feature.multi-omics.dependencies]
+geoparse = "*"
+ppx = "*"
+metabolights-utils = "*"
+
+[feature.multi-omics.pypi-dependencies]
+mwtab = "*"
+
+# Optional acquisition after review/verification (kingfisher downloads SRA reads).
+# ENA's Aspera now needs IBM's Aspera Transfer SDK (ascp 4.x and aspera_bypass_rsa.pem in ~/.aspera/sdk), installed
+# once with ascli: see the README, "Faster ENA downloads". Without it kingfisher still works, by its fallbacks.
+[feature.acquisition.dependencies]
+kingfisher = "0.5.0.*"
+
+[environments]
+env-single = { features = ["single-omics"], no-default-feature = false }
+env-multi  = { features = ["multi-omics"], no-default-feature = false }
+env-both   = { features = ["single-omics", "multi-omics"], no-default-feature = false }
+env-acquire = { features = ["single-omics", "acquisition"], no-default-feature = false }
+
+[activation.env]
+NCBI_API_KEY = "${NCBI_API_KEY:-}"
+NCBI_EMAIL = "${NCBI_EMAIL:-}"
+BIOLOGY_FIRST_PROJECTS_ROOT = "${BIOLOGY_FIRST_PROJECTS_ROOT:-}"
+
+[tasks]
+# Project layout:
+#   <project_root>/01_discovery/sra/          single-omics results (SRA/ENA)
+#   <project_root>/01_discovery/multiomics/   multi-omics results (GEO, PRIDE, metabolomics)
+# The YAML says 'question: site', 'question: organism' or 'question: doi'; site and organism projects may use any layer.
+#
+# MAIN COMMAND (biologists): one YAML, one command, runs whichever sections the YAML contains.
+run-discovery = { cmd = "python scripts/run_discovery.py \"{{ configfile }}\" {{ cores }}", args = ["configfile", { arg = "cores", default = "8" }], description = "Run all discovery searches in one YAML.  Usage: pixi run -e env-both run-discovery <discovery.yaml> [cores]" }
+check-discovery = { cmd = "python scripts/run_discovery.py \"{{ configfile }}\" --dry-run", args = ["configfile"], description = "Check a discovery YAML and show what would run, without searching.  Usage: pixi run -e env-both check-discovery <discovery.yaml>" }
+
+# REVISED WIZARD (nine steps, one year range for every database). The original tasks above are unchanged.
+discovery-wizard-v2 = { cmd = "python scripts/combined_discovery_wizard_v2.py", description = "Revised wizard: nine steps, papers always searched (A papers / B + reads / C + other omics), one year range for every database.  Usage: pixi run discovery-wizard-v2" }
+discovery-wizard-v2-project = { cmd = "python scripts/combined_discovery_wizard_v2.py --project-root \"{{ project_root }}\"", args = ["project_root"], description = "Re-run the revised wizard inside an existing project folder.  Usage: pixi run discovery-wizard-v2-project /full/path/to/project" }
+run-discovery-v2 = { cmd = "python scripts/run_discovery_v2.py \"{{ configfile }}\" {{ cores }}", args = ["configfile", { arg = "cores", default = "8" }], description = "Run a plan written by the revised wizard (applies the year range to PRIDE, MetaboLights and Metabolomics Workbench).  Usage: pixi run -e env-both run-discovery-v2 <discovery.yaml> [cores]" }
+check-discovery-v2 = { cmd = "python scripts/run_discovery_v2.py \"{{ configfile }}\" --dry-run", args = ["configfile"], description = "Check a plan from the revised wizard without searching.  Usage: pixi run -e env-both check-discovery-v2 <discovery.yaml>" }
+check-year-filters = { cmd = "python scripts/check_year_filters.py", description = "Live test that PRIDE, MetaboLights and Metabolomics Workbench honour a year range.  Usage: pixi run -e env-multi check-year-filters" }
+check-search-words = { cmd = "python scripts/check_search_words.py", description = "Teaching test (put each phrase in quotes): counts PubMed and SRA for a phrase, its plural and both together. Usage: pixi run -e env-both check-search-words \"hot spring\" \"mud volcano\"" }
+
+# WIZARD (biologists): asks site or organism, which data to look for, and writes the plan.
+discovery-wizard = { cmd = "python scripts/combined_discovery_wizard.py", description = "Write a discovery plan (a site, an organism or one paper by DOI; SRA, GEO, PRIDE, metabolomics) and a PubMed plan. A site question can also take an organism.  Usage: pixi run discovery-wizard" }
+discovery-wizard-project = { cmd = "python scripts/combined_discovery_wizard.py --project-root \"{{ project_root }}\"", args = ["project_root"], description = "Re-run the wizard inside an existing project folder.  Usage: pixi run discovery-wizard-project /full/path/to/project" }
+summarise-sra = { cmd = "python scripts/summarise_sra_results_v2.py --results \"{{ results }}\"", args = ["results"], description = "Short review copy of the SRA results (duplicates merged).  Usage: pixi run summarise-sra <project>/01_discovery/sra/combined/<project>_all_results.tsv" }
+summarise-sra-places = { cmd = "python scripts/summarise_sra_results_v2.py --results \"{{ results }}\" --yaml \"{{ yaml }}\"", args = ["results", "yaml"], description = "Same review copy, plus a place_match column (IN_PLACE / OTHER_PLACE / UNKNOWN_LOCATION) using the places in the YAML.  Usage: pixi run summarise-sra-places <project>/01_discovery/sra/combined/<project>_all_results.tsv <project>/01_discovery/discovery_search.yaml" }
+check-controls = { cmd = "python scripts/check_positive_controls.py --yaml \"{{ configfile }}\"", args = ["configfile"], description = "After a run: check that records you KNOW exist (positive controls in the YAML) were found.  Usage: pixi run check-controls <project>/01_discovery/discovery_search.yaml" }
+
+# HAND-WRITTEN PLANS (advanced): write the three YAML templates, then check one without searching.
+plan-template = { cmd = "python scripts/make_discovery_template.py make --project-root \"{{ project_root }}\" --question {{ question }}", args = ["project_root", { arg = "question", default = "site" }], description = "Write the three YAML templates (search, project, doi) into a project folder.  Usage: pixi run plan-template /full/path/to/project [site|organism]" }
+plan-check = { cmd = "python scripts/make_discovery_template.py check --yaml \"{{ yaml }}\"", args = ["yaml"], description = "Check a hand-edited YAML with the workflows' own rules; searches nothing, creates nothing.  Usage: pixi run plan-check <discovery.yaml>" }
+
+# DOI ROUTE: from the doi_identifiers.tsv written by a 'question: doi' run to one plan per study (SRP).
+resolve-doi = { cmd = "python scripts/resolve_doi_accessions.py --identifiers \"{{ identifiers }}\"", args = ["identifiers"], description = "Turn doi_identifiers.tsv into doi_studies.tsv and one discovery_project_<SRP>.yaml per study.  Usage: pixi run resolve-doi <project>/01_discovery/sra/project_data/doi_identifiers.tsv" }
+
+# KEY WORDS: ask NCBI how many records each word reaches (NCBI_EMAIL must be set). Writes a table; changes nothing else.
+profile-terms = { cmd = "python scripts/profile_terms.py count --terms-file \"{{ terms_file }}\" --out \"{{ out }}\"", args = ["terms_file", { arg = "out", default = "term_profile.tsv" }], description = "Count records per key word in SRA, GEO, BioSample, BioProject and PubMed; shows which databases each word serves.  Usage: pixi run profile-terms <words.txt> [table.tsv]" }
+profile-harvest = { cmd = "python scripts/profile_terms.py harvest --seed '{{ seed }}' --max {{ max }}", args = ["seed", { arg = "max", default = "200" }], description = "Read BioSample records for a seed word and list the words depositors actually use.  Usage: pixi run profile-harvest '\"bore well\"' [200]" }
+
+# DOWNLOAD STAGE: fetch only what you approved (download_decision column). D = <project>/01_discovery.
+download-review = { cmd = "python scripts/acquire_data.py review \"{{ discovery_dir }}\"", args = ["discovery_dir"], description = "Make the GEO/PRIDE/MetaboLights/Workbench review table with an empty download_decision column.  Usage: pixi run download-review <project>/01_discovery" }
+check-sources = { cmd = "python scripts/check_sources.py", description = "Test that the outside data sources (NCBI, GEO, ENA, PRIDE, Europe PMC, MetaboLights, Metabolomics Workbench) still answer as the scripts expect. Downloads nothing." }
+multiomics-inventory = { cmd = "python scripts/acquire_data.py inventory \"{{ discovery_dir }}\"", args = ["discovery_dir"], description = "One table of the GEO/PRIDE/metabolomics data found, by organism and kind of data. Downloads NOTHING.  Usage: pixi run multiomics-inventory <project>/01_discovery" }
+download-plan = { cmd = "python scripts/acquire_data.py plan \"{{ discovery_dir }}\" {{ extra }}", args = ["discovery_dir", { arg = "extra", default = "" }], description = "List the files your approvals mean, with sizes. Downloads NOTHING.  Usage: pixi run download-plan <project>/01_discovery [\"--include-derived --pride-raw --metabolomics-raw\"]" }
+download-get = { cmd = "python scripts/acquire_data.py get \"{{ discovery_dir }}\" {{ extra }}", args = ["discovery_dir", { arg = "extra", default = "" }], description = "Download what download_plan.tsv lists (SRA reads by kingfisher via ENA Aspera, as in taxonomy_bundle; GEO and PRIDE by https). Asks first; refuses very large plans.  Usage: pixi run -e env-acquire download-get <project>/01_discovery [\"--only sra --max-gb 50 --yes\"]" }
+
+check-core = { cmd = "python -c \"import yaml, pandas, requests; from Bio import Entrez; print('Core discovery dependencies: OK')\"", description = "Verify shared Wizard/literature dependencies" }
+
+run-single = { cmd = "snakemake -s workflows/Snakefile_SRAsearch.smk --cores {{ cores }} --resources ncbi=2 --configfile \"{{ configfile }}\"", args = ["configfile", { arg = "cores", default = "8" }], description = "Advanced: run only the single-omics (SRA/ENA) part of a discovery YAML (at most 2 searches at once).  Usage: pixi run -e env-single run-single <discovery.yaml> [cores]" }
+
+run-multi = { cmd = "snakemake -s workflows/Snakefile_multiomics.smk --cores {{ cores }} --configfile \"{{ configfile }}\"", args = ["configfile", { arg = "cores", default = "8" }], description = "Advanced: run only the multi-omics part of a discovery YAML.  Usage: pixi run -e env-multi run-multi <discovery.yaml> [cores]" }
+
+# PubMed literature tasks.
+# Generic PubMed executor. CONFIG may point to either pathway-specific YAML:
+#   <project>/01_discovery/literature/config/pubmed_search.yaml   (the same location in a single-omics and a multi-omics project)
+pubmed-search = { cmd = "python scripts/literature/search_pubmed.py --config \"{{ configfile }}\"", args = ["configfile"], description = "Run pathway-specific PubMed literature discovery.  Usage: pixi run pubmed-search <project>/01_discovery/literature/config/pubmed_search.yaml" }
+
+pubmed-extract-accessions = { cmd = "python scripts/literature/extract_pubmed_accessions.py --input \"{{ input }}\" --output \"{{ output }}\"", args = ["input", "output"], description = "Extract SRA/GEO/PRIDE/metabolomics/assembly accession patterns for biologist review; leaves curator_decision blank for you to fill in.  Usage: pixi run pubmed-extract-accessions <pubmed_unique.tsv> <accession_review.tsv>" }
+
+zotero-export = { cmd = "python scripts/literature/export_pubmed_zotero.py --input \"{{ input }}\" --ris-output \"{{ ris_output }}\" --nbib-output \"{{ nbib_output }}\"", args = ["input", "ris_output", "nbib_output"], description = "Export PubMed records for Zotero. Only rows with a curator_decision are exported; rejected and needs-full-text rows are skipped.  Usage: pixi run zotero-export <accession_review.tsv> <references.ris> <references.nbib>" }
+
+# Validated Wizard v3.2.5
+discovery-wizard-v325 = { cmd = "python scripts/combined_discovery_wizard_v3_2_5.py", description = "Stage A: Plan a biological investigation" }
+discovery-wizard-v326 = { cmd = "python scripts/combined_discovery_wizard_v3_2_6.py", description = "Stage A: Plan a biological investigation with integrated workflow guidance" }
+
+# Stage B: Combined literature discovery
+literature-search = { cmd = "python scripts/literature/run_literature_search.py \"{{ discovery_dir }}\"", args = ["discovery_dir"], description = "Search PubMed and OpenAlex independently" }
+
+literature-check = { cmd = "python scripts/literature/run_literature_search.py \"{{ discovery_dir }}\" --check-existing", args = ["discovery_dir"], description = "Verify existing literature inventories offline" }
+
+openalex-search = { cmd = "python scripts/literature/run_literature_search.py \"{{ discovery_dir }}\" --only openalex", args = ["discovery_dir"], description = "Search OpenAlex independently" }
+
+# Stage C: Bibliographic reconciliation and RIS export
+literature-reconcile = { cmd = "python scripts/literature/reconcile_literature.py --pubmed-tsv \"{{ discovery_dir }}/literature/pubmed/pubmed_unique.tsv\" --openalex-tsv \"{{ discovery_dir }}/literature/openalex/openalex_unique.tsv\" --output-dir \"{{ discovery_dir }}/literature/reconciled\"", args = ["discovery_dir"], description = "Reconcile PubMed and OpenAlex records" }
+
+literature-export = { cmd = "python scripts/literature/export_literature_zotero_v2.py --input \"{{ discovery_dir }}/literature/reconciled/literature_unique.tsv\" --ris-output \"{{ discovery_dir }}/literature/zotero/references_combined.ris\"", args = ["discovery_dir"], description = "Export titled records to RIS for Zotero and report exclusions" }
+
+# Stage C: Biological review decision transfer
+review-preview = { cmd = "python scripts/transfer_biological_review_decisions.py --biological-review \"{{ biological_review }}\" --experiment-review \"{{ experiment_review }}\"", args = ["biological_review", "experiment_review"], description = "Preview biological review decisions without modifying files" }
+
+review-apply = { cmd = "python scripts/transfer_biological_review_decisions.py --biological-review \"{{ biological_review }}\" --experiment-review \"{{ experiment_review }}\" --apply", args = ["biological_review", "experiment_review"], description = "Apply validated biological review decisions with backup and audit" }
+
+[feature.single-omics.tasks]
+check-single = { cmd = "python scripts/check_single.py", description = "Verify SRA/ENA and NCBI discovery tools" }
+
+[feature.multi-omics.tasks]
+check-multi = { cmd = "python -c \"from Bio import Entrez; import GEOparse, ppx, mwtab, metabolights_utils, pandas, requests; print('GEOparse: OK'); print('ppx: OK'); print('mwtab: OK'); print('metabolights_utils: OK'); print('Multi-omics discovery environment: OK')\"", description = "Verify functional/multi-omics discovery tools" }
