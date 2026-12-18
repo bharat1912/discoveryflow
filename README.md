@@ -1,5 +1,11 @@
 # Discoveryflow
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25369209.svg)](https://doi.org/10.5281/zenodo.25369209)
+
+**Scientific citation:** Patel, B. K. C. (2026). *discoveryflow: biology-first discovery of published evidence and public research data* (Version 0.5.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25369210](https://doi.org/10.5281/zenodo.25369210).
+
+For the record covering all versions, use [10.5281/zenodo.25369209](https://doi.org/10.5281/zenodo.25369209).
+
 Biology-first discovery of published evidence and publicly deposited molecular data
 
 Reference Wizard v3.2.6 · Validation snapshot: 16 December 2026
